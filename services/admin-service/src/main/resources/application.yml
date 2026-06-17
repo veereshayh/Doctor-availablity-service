@@ -1,0 +1,66 @@
+spring:
+  application:
+    name: admin-service
+  config:
+    import: optional:configserver:${CONFIG_SERVICE_URL:http://config-service:8888}
+  cloud:
+    openfeign:
+      circuitbreaker:
+        enabled: true
+      client:
+        config:
+          default:
+            connectTimeout: ${ADMIN_FEIGN_CONNECT_TIMEOUT_MS:2000}
+            readTimeout: ${ADMIN_FEIGN_READ_TIMEOUT_MS:5000}
+server:
+  port: 8086
+resilience4j:
+  retry:
+    instances:
+      adminRead:
+        maxAttempts: 3
+        waitDuration: 250ms
+        enableExponentialBackoff: true
+        exponentialBackoffMultiplier: 2
+        retryExceptionPredicate: com.doctoravailability.common.resilience.TransientFailureRetryPredicate
+  circuitbreaker:
+    instances:
+      auth-service:
+        failureRateThreshold: 50
+        slidingWindowSize: 10
+        minimumNumberOfCalls: 5
+        waitDurationInOpenState: 10s
+      doctor-service:
+        failureRateThreshold: 50
+        slidingWindowSize: 10
+        minimumNumberOfCalls: 5
+        waitDurationInOpenState: 10s
+management:
+  endpoint:
+    health:
+      show-details: always
+      probes:
+        enabled: true
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  metrics:
+    tags:
+      application: ${spring.application.name}
+  prometheus:
+    metrics:
+      export:
+        enabled: true
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_CLIENT_SERVICEURL_DEFAULTZONE:http://eureka-service:8761/eureka/}
+    healthcheck:
+      enabled: true
+  instance:
+    prefer-ip-address: true
+    instance-id: ${spring.application.name}:${server.port}
+logging:
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} service=${spring.application.name} level=%-5level requestId=%X{requestId} path=%X{requestPath} method=%X{requestMethod} logger=%logger{36} - %msg%n"

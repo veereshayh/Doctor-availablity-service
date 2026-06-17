@@ -1,0 +1,631 @@
+{
+  "info": {
+    "_postman_id": "8d41f9af-a9a7-4a1d-a31b-9db11a1b96aa",
+    "name": "Doctor Availability Service",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "noauth"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auto-attach CSRF token header for state-changing requests (cookie-based auth).",
+          "try {",
+          "  const method = pm.request.method;",
+          "  const safe = ['GET','HEAD','OPTIONS'].includes(method);",
+          "  if (!safe) {",
+          "    const token = pm.cookies.get('XSRF-TOKEN');",
+          "    if (token) {",
+          "      pm.request.headers.upsert({ key: 'X-XSRF-TOKEN', value: token });",
+          "    }",
+          "  }",
+          "} catch (e) {",
+          "  // ignore",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://localhost:8080"
+    },
+    {
+      "key": "managementUrl",
+      "value": "https://localhost:9090"
+    },
+    {
+      "key": "adminUsername",
+      "value": "admin"
+    },
+    {
+      "key": "adminPassword",
+      "value": "CHANGE_ME_STRONG"
+    },
+    {
+      "key": "hospitalId",
+      "value": "1"
+    },
+    {
+      "key": "docterId",
+      "value": "1"
+    },
+    {
+      "key": "availabilityId",
+      "value": "1"
+    },
+    {
+      "key": "patientId",
+      "value": "1"
+    },
+    {
+      "key": "subscriptionId",
+      "value": "1"
+    },
+    {
+      "key": "docterName",
+      "value": "Doctor"
+    }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Get CSRF Token",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/auth/csrf"
+          }
+        },
+        {
+          "name": "Register Docter User",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"doctor1\",\n  \"password\": \"secret123\",\n  \"role\": \"DOCTER\",\n  \"docterId\": {{docterId}}\n}"
+            },
+            "url": "{{baseUrl}}/auth/register"
+          }
+        },
+        {
+          "name": "Register Patient User",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"patient1\",\n  \"password\": \"secret123\",\n  \"role\": \"PATIENT\",\n  \"patientId\": {{patientId}}\n}"
+            },
+            "url": "{{baseUrl}}/auth/register"
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"doctor1\",\n  \"password\": \"secret123\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/auth/logout"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin Session",
+      "item": [
+        {
+          "name": "Get CSRF Token (Admin)",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/auth/csrf"
+          }
+        },
+        {
+          "name": "Admin Login",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{adminUsername}}\",\n  \"password\": \"{{adminPassword}}\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Actuator Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{managementUrl}}/actuator/health"
+          }
+        },
+        {
+          "name": "Actuator Prometheus",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{managementUrl}}/actuator/prometheus"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Hospital",
+      "item": [
+        {
+          "name": "Get All Hospitals",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/hospital/"
+          }
+        },
+        {
+          "name": "Create Hospital",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"HospitalName\": \"Apollo\",\n  \"Address\": \"Main Road\",\n  \"City\": \"Hyderabad\"\n}"
+            },
+            "url": "{{baseUrl}}/hospital/"
+          }
+        },
+        {
+          "name": "Get Hospital By Id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/hospital/{{hospitalId}}"
+          }
+        },
+        {
+          "name": "Update Hospital",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"HospitalName\": \"Apollo Updated\",\n  \"Address\": \"New Road\",\n  \"City\": \"Hyderabad\"\n}"
+            },
+            "url": "{{baseUrl}}/hospital/{{hospitalId}}"
+          }
+        },
+        {
+          "name": "Delete Hospital",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/hospital/{{hospitalId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Docter",
+      "item": [
+        {
+          "name": "Get All Docters",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/docter/"
+          }
+        },
+        {
+          "name": "Create Docter",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"docterName\": \"Dr Ravi\",\n  \"specilazation\": \"Cardiology\",\n  \"hospitalId\": {{hospitalId}},\n  \"hospitalName\": \"Apollo\",\n  \"city\": \"Hyderabad\"\n}"
+            },
+            "url": "{{baseUrl}}/docter/"
+          }
+        },
+        {
+          "name": "Get Docter By Id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/docter/{{docterId}}"
+          }
+        },
+        {
+          "name": "Update Docter",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"docterName\": \"Dr Ravi Kumar\",\n  \"specilazation\": \"Cardiology\",\n  \"hospitalId\": {{hospitalId}},\n  \"hospitalName\": \"Apollo\",\n  \"city\": \"Hyderabad\"\n}"
+            },
+            "url": "{{baseUrl}}/docter/{{docterId}}"
+          }
+        },
+        {
+          "name": "Delete Docter",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/docter/{{docterId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Docter Availability",
+      "item": [
+        {
+          "name": "Get All Availability",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/docteravailability/"
+          }
+        },
+        {
+          "name": "Create Availability",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"docterId\": {{docterId}},\n  \"docterName\": \"Dr Ravi\",\n  \"specilazation\": \"Cardiology\",\n  \"hospitalName\": \"Apollo\",\n  \"availableDate\": \"2026-04-10\",\n  \"startTime\": \"10:00:00\",\n  \"endTime\": \"12:00:00\",\n  \"availabilityStatus\": \"available\",\n  \"updatedBy\": \"admin\"\n}"
+            },
+            "url": "{{baseUrl}}/docteravailability/"
+          }
+        },
+        {
+          "name": "Get Availability By Id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/docteravailability/{{availabilityId}}"
+          }
+        },
+        {
+          "name": "Get Availability By Docter Id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/docteravailability/docter/{{docterId}}"
+          }
+        },
+        {
+          "name": "Update Availability",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"docterId\": {{docterId}},\n  \"docterName\": \"Dr Ravi\",\n  \"specilazation\": \"Cardiology\",\n  \"hospitalName\": \"Apollo\",\n  \"availableDate\": \"2026-04-10\",\n  \"startTime\": \"14:00:00\",\n  \"endTime\": \"16:00:00\",\n  \"availabilityStatus\": \"unavailable\",\n  \"updatedBy\": \"admin2\"\n}"
+            },
+            "url": "{{baseUrl}}/docteravailability/{{availabilityId}}"
+          }
+        },
+        {
+          "name": "Delete Availability",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/docteravailability/{{availabilityId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Patient",
+      "item": [
+        {
+          "name": "Get All Patients",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/patient/"
+          }
+        },
+        {
+          "name": "Create Patient",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patientName\": \"Suresh\",\n  \"mobileNumber\": \"9999999999\",\n  \"email\": \"suresh@gmail.com\",\n  \"city\": \"Hyderabad\",\n  \"preferredNotificationType\": \"SMS\",\n  \"notificationEnabled\": true\n}"
+            },
+            "url": "{{baseUrl}}/patient/"
+          }
+        },
+        {
+          "name": "Get Patient By Id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/patient/{{patientId}}"
+          }
+        },
+        {
+          "name": "Update Patient",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patientName\": \"Suresh Kumar\",\n  \"mobileNumber\": \"9999999999\",\n  \"email\": \"suresh@gmail.com\",\n  \"city\": \"Hyderabad\",\n  \"preferredNotificationType\": \"EMAIL\",\n  \"notificationEnabled\": true\n}"
+            },
+            "url": "{{baseUrl}}/patient/{{patientId}}"
+          }
+        },
+        {
+          "name": "Delete Patient",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/patient/{{patientId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Patient Search",
+      "item": [
+        {
+          "name": "Search By Docter And Date",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/patient/search?docterId={{docterId}}&availableDate=2026-04-10"
+          }
+        },
+        {
+          "name": "Search By Hospital Specialization City And Date",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/patient/search?hospitalName=Apollo&specilazation=Cardiology&city=Hyderabad&availableDate=2026-04-10"
+          }
+        },
+        {
+          "name": "Search Docter By Name",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/patient/docters/search-by-name?docterName={{docterName}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Patient Subscription",
+      "item": [
+        {
+          "name": "Get All Subscriptions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/subscription/"
+          }
+        },
+        {
+          "name": "Create Subscription",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patientId\": {{patientId}},\n  \"docterId\": {{docterId}},\n  \"hospitalName\": \"Apollo\",\n  \"specilazation\": \"Cardiology\",\n  \"city\": \"Hyderabad\",\n  \"requiredDate\": \"2026-04-10\",\n  \"active\": true\n}"
+            },
+            "url": "{{baseUrl}}/subscription/"
+          }
+        },
+        {
+          "name": "Get Subscription By Id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/subscription/{{subscriptionId}}"
+          }
+        },
+        {
+          "name": "Get Subscriptions By Patient Id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/subscription/patient/{{patientId}}"
+          }
+        },
+        {
+          "name": "Update Subscription",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patientId\": {{patientId}},\n  \"docterId\": {{docterId}},\n  \"hospitalName\": \"Apollo\",\n  \"specilazation\": \"Cardiology\",\n  \"city\": \"Hyderabad\",\n  \"requiredDate\": \"2026-04-11\",\n  \"active\": true\n}"
+            },
+            "url": "{{baseUrl}}/subscription/{{subscriptionId}}"
+          }
+        },
+        {
+          "name": "Delete Subscription",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/subscription/{{subscriptionId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Notification",
+      "item": [
+        {
+          "name": "Send Notification By Docter",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patientId\": {{patientId}},\n  \"docterId\": {{docterId}},\n  \"availableDate\": \"2026-04-10\"\n}"
+            },
+            "url": "{{baseUrl}}/notification/send"
+          }
+        },
+        {
+          "name": "Send Notification By Hospital And Specialization",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patientId\": {{patientId}},\n  \"hospitalName\": \"Apollo\",\n  \"specilazation\": \"Cardiology\",\n  \"city\": \"Hyderabad\",\n  \"availableDate\": \"2026-04-10\"\n}"
+            },
+            "url": "{{baseUrl}}/notification/send"
+          }
+        },
+        {
+          "name": "Get All Notifications",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/notification/"
+          }
+        },
+        {
+          "name": "Get Notifications By Patient Id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/notification/patient/{{patientId}}"
+          }
+        }
+      ]
+    }
+  ]
+}

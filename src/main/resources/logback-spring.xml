@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <springProperty scope="context" name="appName" source="spring.application.name" defaultValue="docteravailabiltystatus"/>
+    <springProperty scope="context" name="rootLogLevel" source="logging.level.root" defaultValue="INFO"/>
+    <springProperty scope="context" name="appLogLevel" source="logging.level.com.doctoravailability" defaultValue="INFO"/>
+    <springProperty scope="context" name="springLogLevel" source="logging.level.org.springframework" defaultValue="WARN"/>
+    <springProperty scope="context" name="securityLogLevel" source="logging.level.org.springframework.security" defaultValue="WARN"/>
+    <springProperty scope="context" name="hibernateLogLevel" source="logging.level.org.hibernate" defaultValue="WARN"/>
+    <springProperty scope="context" name="sqlLogLevel" source="logging.level.org.hibernate.SQL" defaultValue="WARN"/>
+    <springProperty scope="context" name="bindLogLevel" source="logging.level.org.hibernate.orm.jdbc.bind" defaultValue="WARN"/>
+
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>ts=%d{yyyy-MM-dd'T'HH:mm:ss.SSSXXX} level=%-5level app=${appName} requestId=%X{requestId:-} thread=%thread logger=%logger{36} msg="%replace(%msg){'\"','\\\"'}"%n</pattern>
+        </encoder>
+    </appender>
+
+    <logger name="com.doctoravailability" level="${appLogLevel}"/>
+    <logger name="org.springframework" level="${springLogLevel}"/>
+    <logger name="org.springframework.security" level="${securityLogLevel}"/>
+    <logger name="org.hibernate" level="${hibernateLogLevel}"/>
+    <logger name="org.hibernate.SQL" level="${sqlLogLevel}"/>
+    <logger name="org.hibernate.orm.jdbc.bind" level="${bindLogLevel}"/>
+    <logger name="com.zaxxer.hikari" level="WARN"/>
+    <logger name="io.lettuce.core" level="WARN"/>
+
+    <root level="${rootLogLevel}">
+        <appender-ref ref="CONSOLE"/>
+    </root>
+</configuration>

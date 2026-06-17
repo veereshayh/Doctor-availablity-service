@@ -1,0 +1,26 @@
+server:
+  port: ${SERVER_PORT:8080}
+  forward-headers-strategy: ${SERVER_FORWARD_HEADERS_STRATEGY:framework}
+  ssl:
+    enabled: ${SERVER_SSL_ENABLED:false}
+    key-store: ${SERVER_SSL_KEY_STORE:}
+    key-store-password: ${SERVER_SSL_KEY_STORE_PASSWORD:}
+    key-store-type: ${SERVER_SSL_KEY_STORE_TYPE:PKCS12}
+    key-alias: ${SERVER_SSL_KEY_ALIAS:dhub-gateway}
+services:
+  config:
+    url: http://config-service:8888
+app:
+  gateway:
+    rate-limit:
+      enabled: ${APP_GATEWAY_RATE_LIMIT_ENABLED:true}
+      login:
+        per-minute: ${APP_GATEWAY_RATE_LIMIT_LOGIN_PER_MINUTE:30}
+      register:
+        per-minute: ${APP_GATEWAY_RATE_LIMIT_REGISTER_PER_MINUTE:10}
+      refresh:
+        per-minute: ${APP_GATEWAY_RATE_LIMIT_REFRESH_PER_MINUTE:60}
+    tls:
+      require-https: ${APP_GATEWAY_REQUIRE_HTTPS:false}
+      hsts-enabled: ${APP_GATEWAY_HSTS_ENABLED:true}
+      hsts-max-age-seconds: ${APP_GATEWAY_HSTS_MAX_AGE_SECONDS:31536000}

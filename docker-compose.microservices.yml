@@ -1,0 +1,602 @@
+# Target microservices topology for Doctor Availability Hub.
+#
+# This file documents the planned service split. It is intentionally separate
+# from docker-compose.yml, which remains the runnable monolith setup.
+# After each service is extracted into services/<name>, enable the matching
+# build block below.
+
+services:
+  config-service:
+    build:
+      context: ./services
+      dockerfile: config-service/Dockerfile
+    container_name: dhub-ms-config-service
+    restart: unless-stopped
+    ports:
+      - "${CONFIG_SERVICE_PORT:-8888}:8888"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8888/actuator/health/readiness >/dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 45s
+
+  eureka-service:
+    build:
+      context: ./services
+      dockerfile: eureka-service/Dockerfile
+    container_name: dhub-ms-eureka-service
+    restart: unless-stopped
+    ports:
+      - "${EUREKA_SERVICE_PORT:-8761}:8761"
+    environment:
+      CONFIG_SERVICE_URL: http://config-service:8888
+    depends_on:
+      config-service:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8761/actuator/health/readiness >/dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 45s
+
+  mysql-auth:
+    image: mysql:8.0
+    container_name: dhub-ms-mysql-auth
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root123}
+      DHUB_DB_NAME: ${AUTH_DB_NAME:-dhub_auth}
+      DHUB_APP_DB_USER: ${AUTH_DB_USER:-dhub_auth_app}
+      DHUB_APP_DB_PASSWORD: ${AUTH_DB_PASSWORD:-change-auth-db-password}
+      DHUB_MIGRATION_DB_USER: ${AUTH_MIGRATION_DB_USER:-dhub_auth_migrator}
+      DHUB_MIGRATION_DB_PASSWORD: ${AUTH_MIGRATION_DB_PASSWORD:-change-auth-migration-db-password}
+    ports:
+      - "${AUTH_DB_PORT:-3311}:3306"
+    volumes:
+      - ms-auth-data:/var/lib/mysql
+      - ./docker/mysql/init-service-users.sh:/docker-entrypoint-initdb.d/10-init-service-users.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysql --protocol=TCP -h localhost -u$$DHUB_APP_DB_USER -p$$DHUB_APP_DB_PASSWORD $$DHUB_DB_NAME -e 'SELECT 1' >/dev/null 2>&1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 25s
+
+  mysql-doctor:
+    image: mysql:8.0
+    container_name: dhub-ms-mysql-doctor
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root123}
+      DHUB_DB_NAME: ${DOCTOR_DB_NAME:-dhub_doctor}
+      DHUB_APP_DB_USER: ${DOCTOR_DB_USER:-dhub_doctor_app}
+      DHUB_APP_DB_PASSWORD: ${DOCTOR_DB_PASSWORD:-change-doctor-db-password}
+      DHUB_MIGRATION_DB_USER: ${DOCTOR_MIGRATION_DB_USER:-dhub_doctor_migrator}
+      DHUB_MIGRATION_DB_PASSWORD: ${DOCTOR_MIGRATION_DB_PASSWORD:-change-doctor-migration-db-password}
+    ports:
+      - "${DOCTOR_DB_PORT:-3312}:3306"
+    volumes:
+      - ms-doctor-data:/var/lib/mysql
+      - ./docker/mysql/init-service-users.sh:/docker-entrypoint-initdb.d/10-init-service-users.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysql --protocol=TCP -h localhost -u$$DHUB_APP_DB_USER -p$$DHUB_APP_DB_PASSWORD $$DHUB_DB_NAME -e 'SELECT 1' >/dev/null 2>&1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 25s
+
+  redis-doctor-cache:
+    image: redis:7-alpine
+    container_name: dhub-ms-redis-doctor-cache
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--requirepass", "${DOCTOR_REDIS_PASSWORD:-change-doctor-redis-password}"]
+    ports:
+      - "${DOCTOR_REDIS_PORT:-6379}:6379"
+    volumes:
+      - ms-doctor-redis-data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a $$DOCTOR_REDIS_PASSWORD ping | grep PONG >/dev/null 2>&1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+    environment:
+      DOCTOR_REDIS_PASSWORD: ${DOCTOR_REDIS_PASSWORD:-change-doctor-redis-password}
+
+  mysql-patient:
+    image: mysql:8.0
+    container_name: dhub-ms-mysql-patient
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root123}
+      DHUB_DB_NAME: ${PATIENT_DB_NAME:-dhub_patient}
+      DHUB_APP_DB_USER: ${PATIENT_DB_USER:-dhub_patient_app}
+      DHUB_APP_DB_PASSWORD: ${PATIENT_DB_PASSWORD:-change-patient-db-password}
+      DHUB_MIGRATION_DB_USER: ${PATIENT_MIGRATION_DB_USER:-dhub_patient_migrator}
+      DHUB_MIGRATION_DB_PASSWORD: ${PATIENT_MIGRATION_DB_PASSWORD:-change-patient-migration-db-password}
+    ports:
+      - "${PATIENT_DB_PORT:-3315}:3306"
+    volumes:
+      - ms-patient-data:/var/lib/mysql
+      - ./docker/mysql/init-service-users.sh:/docker-entrypoint-initdb.d/10-init-service-users.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysql --protocol=TCP -h localhost -u$$DHUB_APP_DB_USER -p$$DHUB_APP_DB_PASSWORD $$DHUB_DB_NAME -e 'SELECT 1' >/dev/null 2>&1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 25s
+
+  mysql-availability:
+    image: mysql:8.0
+    container_name: dhub-ms-mysql-availability
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root123}
+      DHUB_DB_NAME: ${AVAILABILITY_DB_NAME:-dhub_availability}
+      DHUB_APP_DB_USER: ${AVAILABILITY_DB_USER:-dhub_availability_app}
+      DHUB_APP_DB_PASSWORD: ${AVAILABILITY_DB_PASSWORD:-change-availability-db-password}
+      DHUB_MIGRATION_DB_USER: ${AVAILABILITY_MIGRATION_DB_USER:-dhub_availability_migrator}
+      DHUB_MIGRATION_DB_PASSWORD: ${AVAILABILITY_MIGRATION_DB_PASSWORD:-change-availability-migration-db-password}
+    ports:
+      - "${AVAILABILITY_DB_PORT:-3313}:3306"
+    volumes:
+      - ms-availability-data:/var/lib/mysql
+      - ./docker/mysql/init-service-users.sh:/docker-entrypoint-initdb.d/10-init-service-users.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysql --protocol=TCP -h localhost -u$$DHUB_APP_DB_USER -p$$DHUB_APP_DB_PASSWORD $$DHUB_DB_NAME -e 'SELECT 1' >/dev/null 2>&1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 25s
+
+  mysql-notification:
+    image: mysql:8.0
+    container_name: dhub-ms-mysql-notification
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root123}
+      DHUB_DB_NAME: ${NOTIFICATION_DB_NAME:-dhub_notification}
+      DHUB_APP_DB_USER: ${NOTIFICATION_DB_USER:-dhub_notification_app}
+      DHUB_APP_DB_PASSWORD: ${NOTIFICATION_DB_PASSWORD:-change-notification-db-password}
+      DHUB_MIGRATION_DB_USER: ${NOTIFICATION_MIGRATION_DB_USER:-dhub_notification_migrator}
+      DHUB_MIGRATION_DB_PASSWORD: ${NOTIFICATION_MIGRATION_DB_PASSWORD:-change-notification-migration-db-password}
+    ports:
+      - "${NOTIFICATION_DB_PORT:-3314}:3306"
+    volumes:
+      - ms-notification-data:/var/lib/mysql
+      - ./docker/mysql/init-service-users.sh:/docker-entrypoint-initdb.d/10-init-service-users.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysql --protocol=TCP -h localhost -u$$DHUB_APP_DB_USER -p$$DHUB_APP_DB_PASSWORD $$DHUB_DB_NAME -e 'SELECT 1' >/dev/null 2>&1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 25s
+
+  api-gateway:
+    build:
+      context: ./services
+      dockerfile: api-gateway/Dockerfile
+    container_name: dhub-ms-api-gateway
+    restart: unless-stopped
+    ports:
+      - "${GATEWAY_PORT:-8080}:8080"
+      - "${GATEWAY_HTTPS_PORT:-8443}:8443"
+    environment:
+      SERVER_PORT: ${GATEWAY_SERVER_PORT:-8080}
+      SERVER_SSL_ENABLED: ${GATEWAY_TLS_ENABLED:-false}
+      SERVER_SSL_KEY_STORE: ${GATEWAY_TLS_KEY_STORE:-}
+      SERVER_SSL_KEY_STORE_PASSWORD: ${GATEWAY_TLS_KEY_STORE_PASSWORD:-}
+      SERVER_SSL_KEY_STORE_TYPE: ${GATEWAY_TLS_KEY_STORE_TYPE:-PKCS12}
+      SERVER_SSL_KEY_ALIAS: ${GATEWAY_TLS_KEY_ALIAS:-dhub-gateway}
+      CONFIG_SERVICE_URL: http://config-service:8888
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-service:8761/eureka/
+      APP_JWT_SECRET: ${APP_JWT_SECRET:-change-this-dev-secret-at-least-32-characters-long}
+      APP_GATEWAY_SECURITY_ENABLED: ${APP_GATEWAY_SECURITY_ENABLED:-true}
+      APP_GATEWAY_ALLOW_DEFAULT_DEV_SECRET: ${APP_GATEWAY_ALLOW_DEFAULT_DEV_SECRET:-true}
+      APP_GATEWAY_RATE_LIMIT_ENABLED: ${APP_GATEWAY_RATE_LIMIT_ENABLED:-true}
+      APP_GATEWAY_RATE_LIMIT_LOGIN_PER_MINUTE: ${APP_GATEWAY_RATE_LIMIT_LOGIN_PER_MINUTE:-30}
+      APP_GATEWAY_RATE_LIMIT_REGISTER_PER_MINUTE: ${APP_GATEWAY_RATE_LIMIT_REGISTER_PER_MINUTE:-10}
+      APP_GATEWAY_RATE_LIMIT_REFRESH_PER_MINUTE: ${APP_GATEWAY_RATE_LIMIT_REFRESH_PER_MINUTE:-60}
+      APP_GATEWAY_REQUIRE_HTTPS: ${APP_GATEWAY_REQUIRE_HTTPS:-false}
+      APP_GATEWAY_HSTS_ENABLED: ${APP_GATEWAY_HSTS_ENABLED:-true}
+      APP_GATEWAY_HSTS_MAX_AGE_SECONDS: ${APP_GATEWAY_HSTS_MAX_AGE_SECONDS:-31536000}
+      PROMETHEUS_URL: http://prometheus:9090
+      GRAFANA_URL: http://grafana:3000
+      LOKI_URL: http://loki:3100
+      PROMTAIL_URL: http://promtail:9080
+      AUTH_SERVICE_URL: lb://auth-service
+      DOCTOR_SERVICE_URL: lb://doctor-service
+      PATIENT_SERVICE_URL: lb://patient-service
+      AVAILABILITY_SERVICE_URL: lb://availability-service
+      NOTIFICATION_SERVICE_URL: lb://notification-service
+      ADMIN_SERVICE_URL: lb://admin-service
+    depends_on:
+      config-service:
+        condition: service_healthy
+      eureka-service:
+        condition: service_healthy
+      auth-service:
+        condition: service_healthy
+      doctor-service:
+        condition: service_healthy
+      patient-service:
+        condition: service_healthy
+      availability-service:
+        condition: service_healthy
+      notification-service:
+        condition: service_healthy
+      admin-service:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-check-certificate -qO- ${GATEWAY_HEALTH_SCHEME:-http}://localhost:${GATEWAY_SERVER_PORT:-8080}/actuator/health/readiness >/dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 12
+      start_period: 60s
+
+  auth-service:
+    build:
+      context: ./services
+      dockerfile: auth-service/Dockerfile
+    container_name: dhub-ms-auth-service
+    restart: unless-stopped
+    ports:
+      - "${AUTH_SERVICE_PORT:-8081}:8081"
+    environment:
+      CONFIG_SERVICE_URL: http://config-service:8888
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-service:8761/eureka/
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql-auth:3306/${AUTH_DB_NAME:-dhub_auth}?allowPublicKeyRetrieval=true&useSSL=false&serverTimezone=UTC
+      SPRING_DATASOURCE_USERNAME: ${AUTH_DB_USER:-dhub_auth_app}
+      SPRING_DATASOURCE_PASSWORD: ${AUTH_DB_PASSWORD:-change-auth-db-password}
+      SPRING_FLYWAY_ENABLED: ${SPRING_FLYWAY_ENABLED:-true}
+      SPRING_FLYWAY_USER: ${AUTH_MIGRATION_DB_USER:-dhub_auth_migrator}
+      SPRING_FLYWAY_PASSWORD: ${AUTH_MIGRATION_DB_PASSWORD:-change-auth-migration-db-password}
+      SPRING_FLYWAY_BASELINE_ON_MIGRATE: ${SPRING_FLYWAY_BASELINE_ON_MIGRATE:-true}
+      SPRING_JPA_HIBERNATE_DDL_AUTO: ${SPRING_JPA_HIBERNATE_DDL_AUTO:-validate}
+      APP_JWT_SECRET: ${APP_JWT_SECRET:-change-this-dev-secret-at-least-32-characters-long}
+      APP_SECURITY_ALLOW_DEFAULT_DEV_SECRET: ${APP_SECURITY_ALLOW_DEFAULT_DEV_SECRET:-true}
+      APP_COOKIES_SECURE: ${APP_COOKIES_SECURE:-false}
+      APP_COOKIES_SAME_SITE: ${APP_COOKIES_SAME_SITE:-Lax}
+      APP_COOKIES_DOMAIN: ${APP_COOKIES_DOMAIN:-}
+      APP_ADMIN_BOOTSTRAP_ENABLED: ${APP_ADMIN_BOOTSTRAP_ENABLED:-false}
+      APP_ADMIN_BOOTSTRAP_USERNAME: ${APP_ADMIN_BOOTSTRAP_USERNAME:-}
+      APP_ADMIN_BOOTSTRAP_PASSWORD: ${APP_ADMIN_BOOTSTRAP_PASSWORD:-}
+      APP_INTERNAL_SERVICE_TOKEN: ${APP_INTERNAL_SERVICE_TOKEN:-change-this-internal-service-token}
+    depends_on:
+      config-service:
+        condition: service_healthy
+      eureka-service:
+        condition: service_healthy
+      mysql-auth:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8081/actuator/health/readiness >/dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 12
+      start_period: 60s
+
+  doctor-service:
+    build:
+      context: ./services
+      dockerfile: doctor-service/Dockerfile
+    container_name: dhub-ms-doctor-service
+    restart: unless-stopped
+    ports:
+      - "${DOCTOR_SERVICE_PORT:-8082}:8082"
+    environment:
+      CONFIG_SERVICE_URL: http://config-service:8888
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-service:8761/eureka/
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql-doctor:3306/${DOCTOR_DB_NAME:-dhub_doctor}?allowPublicKeyRetrieval=true&useSSL=false&serverTimezone=UTC
+      SPRING_DATASOURCE_USERNAME: ${DOCTOR_DB_USER:-dhub_doctor_app}
+      SPRING_DATASOURCE_PASSWORD: ${DOCTOR_DB_PASSWORD:-change-doctor-db-password}
+      SPRING_FLYWAY_ENABLED: ${SPRING_FLYWAY_ENABLED:-true}
+      SPRING_FLYWAY_USER: ${DOCTOR_MIGRATION_DB_USER:-dhub_doctor_migrator}
+      SPRING_FLYWAY_PASSWORD: ${DOCTOR_MIGRATION_DB_PASSWORD:-change-doctor-migration-db-password}
+      SPRING_FLYWAY_BASELINE_ON_MIGRATE: ${SPRING_FLYWAY_BASELINE_ON_MIGRATE:-true}
+      SPRING_JPA_HIBERNATE_DDL_AUTO: ${SPRING_JPA_HIBERNATE_DDL_AUTO:-validate}
+      SPRING_CACHE_TYPE: ${DOCTOR_CACHE_TYPE:-redis}
+      SPRING_DATA_REDIS_HOST: redis-doctor-cache
+      SPRING_DATA_REDIS_PORT: 6379
+      SPRING_DATA_REDIS_PASSWORD: ${DOCTOR_REDIS_PASSWORD:-change-doctor-redis-password}
+      SPRING_DATA_REDIS_TIMEOUT: ${DOCTOR_REDIS_TIMEOUT:-2s}
+      DOCTOR_LOOKUP_CACHE_TTL: ${DOCTOR_LOOKUP_CACHE_TTL:-10m}
+      APP_INTERNAL_SERVICE_TOKEN: ${APP_INTERNAL_SERVICE_TOKEN:-change-this-internal-service-token}
+    depends_on:
+      config-service:
+        condition: service_healthy
+      eureka-service:
+        condition: service_healthy
+      mysql-doctor:
+        condition: service_healthy
+      redis-doctor-cache:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8082/actuator/health/readiness >/dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 12
+      start_period: 60s
+
+  patient-service:
+    build:
+      context: ./services
+      dockerfile: patient-service/Dockerfile
+    container_name: dhub-ms-patient-service
+    restart: unless-stopped
+    ports:
+      - "${PATIENT_SERVICE_PORT:-8083}:8083"
+    environment:
+      CONFIG_SERVICE_URL: http://config-service:8888
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-service:8761/eureka/
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql-patient:3306/${PATIENT_DB_NAME:-dhub_patient}?allowPublicKeyRetrieval=true&useSSL=false&serverTimezone=UTC
+      SPRING_DATASOURCE_USERNAME: ${PATIENT_DB_USER:-dhub_patient_app}
+      SPRING_DATASOURCE_PASSWORD: ${PATIENT_DB_PASSWORD:-change-patient-db-password}
+      SPRING_FLYWAY_ENABLED: ${SPRING_FLYWAY_ENABLED:-true}
+      SPRING_FLYWAY_USER: ${PATIENT_MIGRATION_DB_USER:-dhub_patient_migrator}
+      SPRING_FLYWAY_PASSWORD: ${PATIENT_MIGRATION_DB_PASSWORD:-change-patient-migration-db-password}
+      SPRING_FLYWAY_BASELINE_ON_MIGRATE: ${SPRING_FLYWAY_BASELINE_ON_MIGRATE:-true}
+      SPRING_JPA_HIBERNATE_DDL_AUTO: ${SPRING_JPA_HIBERNATE_DDL_AUTO:-validate}
+      APP_INTERNAL_SERVICE_TOKEN: ${APP_INTERNAL_SERVICE_TOKEN:-change-this-internal-service-token}
+    depends_on:
+      config-service:
+        condition: service_healthy
+      eureka-service:
+        condition: service_healthy
+      mysql-patient:
+        condition: service_healthy
+      doctor-service:
+        condition: service_healthy
+      availability-service:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8083/actuator/health/readiness >/dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 12
+      start_period: 60s
+
+  availability-service:
+    build:
+      context: ./services
+      dockerfile: availability-service/Dockerfile
+    container_name: dhub-ms-availability-service
+    restart: unless-stopped
+    ports:
+      - "${AVAILABILITY_SERVICE_PORT:-8084}:8084"
+    environment:
+      CONFIG_SERVICE_URL: http://config-service:8888
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-service:8761/eureka/
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql-availability:3306/${AVAILABILITY_DB_NAME:-dhub_availability}?allowPublicKeyRetrieval=true&useSSL=false&serverTimezone=UTC
+      SPRING_DATASOURCE_USERNAME: ${AVAILABILITY_DB_USER:-dhub_availability_app}
+      SPRING_DATASOURCE_PASSWORD: ${AVAILABILITY_DB_PASSWORD:-change-availability-db-password}
+      SPRING_FLYWAY_ENABLED: ${SPRING_FLYWAY_ENABLED:-true}
+      SPRING_FLYWAY_USER: ${AVAILABILITY_MIGRATION_DB_USER:-dhub_availability_migrator}
+      SPRING_FLYWAY_PASSWORD: ${AVAILABILITY_MIGRATION_DB_PASSWORD:-change-availability-migration-db-password}
+      SPRING_FLYWAY_BASELINE_ON_MIGRATE: ${SPRING_FLYWAY_BASELINE_ON_MIGRATE:-true}
+      SPRING_JPA_HIBERNATE_DDL_AUTO: ${SPRING_JPA_HIBERNATE_DDL_AUTO:-validate}
+    depends_on:
+      config-service:
+        condition: service_healthy
+      eureka-service:
+        condition: service_healthy
+      mysql-availability:
+        condition: service_healthy
+      doctor-service:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8084/actuator/health/readiness >/dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 12
+      start_period: 60s
+
+  notification-service:
+    build:
+      context: ./services
+      dockerfile: notification-service/Dockerfile
+    container_name: dhub-ms-notification-service
+    restart: unless-stopped
+    ports:
+      - "${NOTIFICATION_SERVICE_PORT:-8085}:8085"
+    environment:
+      CONFIG_SERVICE_URL: http://config-service:8888
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-service:8761/eureka/
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql-notification:3306/${NOTIFICATION_DB_NAME:-dhub_notification}?allowPublicKeyRetrieval=true&useSSL=false&serverTimezone=UTC
+      SPRING_DATASOURCE_USERNAME: ${NOTIFICATION_DB_USER:-dhub_notification_app}
+      SPRING_DATASOURCE_PASSWORD: ${NOTIFICATION_DB_PASSWORD:-change-notification-db-password}
+      SPRING_FLYWAY_USER: ${NOTIFICATION_MIGRATION_DB_USER:-dhub_notification_migrator}
+      SPRING_FLYWAY_PASSWORD: ${NOTIFICATION_MIGRATION_DB_PASSWORD:-change-notification-migration-db-password}
+      NOTIFICATION_APP_ENABLED: ${NOTIFICATION_APP_ENABLED:-true}
+      NOTIFICATION_EMAIL_ENABLED: ${NOTIFICATION_EMAIL_ENABLED:-false}
+      NOTIFICATION_EMAIL_FROM: ${NOTIFICATION_EMAIL_FROM:-Doctor Availability Hub <no-reply@dhub.local>}
+      NOTIFICATION_EMAIL_PROVIDER: ${NOTIFICATION_EMAIL_PROVIDER:-log}
+      NOTIFICATION_EMAIL_WEBHOOK_URL: ${NOTIFICATION_EMAIL_WEBHOOK_URL:-}
+      NOTIFICATION_SMS_ENABLED: ${NOTIFICATION_SMS_ENABLED:-false}
+      NOTIFICATION_SMS_PROVIDER: ${NOTIFICATION_SMS_PROVIDER:-log}
+      NOTIFICATION_SMS_WEBHOOK_URL: ${NOTIFICATION_SMS_WEBHOOK_URL:-}
+      NOTIFICATION_PUSH_ENABLED: ${NOTIFICATION_PUSH_ENABLED:-false}
+      NOTIFICATION_PUSH_PROVIDER: ${NOTIFICATION_PUSH_PROVIDER:-log}
+      NOTIFICATION_PUSH_WEBHOOK_URL: ${NOTIFICATION_PUSH_WEBHOOK_URL:-}
+    depends_on:
+      config-service:
+        condition: service_healthy
+      eureka-service:
+        condition: service_healthy
+      mysql-notification:
+        condition: service_healthy
+      patient-service:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8085/actuator/health/readiness >/dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 12
+      start_period: 60s
+
+  admin-service:
+    build:
+      context: ./services
+      dockerfile: admin-service/Dockerfile
+    container_name: dhub-ms-admin-service
+    restart: unless-stopped
+    ports:
+      - "${ADMIN_SERVICE_PORT:-8086}:8086"
+    environment:
+      CONFIG_SERVICE_URL: http://config-service:8888
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-service:8761/eureka/
+    depends_on:
+      config-service:
+        condition: service_healthy
+      eureka-service:
+        condition: service_healthy
+      auth-service:
+        condition: service_healthy
+      doctor-service:
+        condition: service_healthy
+      patient-service:
+        condition: service_healthy
+      availability-service:
+        condition: service_healthy
+      notification-service:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8086/actuator/health/readiness >/dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 12
+      start_period: 60s
+
+  frontend:
+    build:
+      context: ../frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:8080}
+        VITE_MANAGEMENT_BASE_URL: ${VITE_MANAGEMENT_BASE_URL:-http://localhost:8080}
+    container_name: dhub-ms-frontend
+    restart: unless-stopped
+    ports:
+      - "${FRONTEND_PORT:-3000}:80"
+    depends_on:
+      api-gateway:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost/ >/dev/null || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    container_name: dhub-ms-prometheus
+    restart: unless-stopped
+    ports:
+      - "${PROMETHEUS_PORT:-9090}:9090"
+    volumes:
+      - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    depends_on:
+      api-gateway:
+        condition: service_healthy
+      auth-service:
+        condition: service_healthy
+      doctor-service:
+        condition: service_healthy
+      patient-service:
+        condition: service_healthy
+      availability-service:
+        condition: service_healthy
+      notification-service:
+        condition: service_healthy
+      admin-service:
+        condition: service_healthy
+      config-service:
+        condition: service_healthy
+      eureka-service:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:9090/-/healthy >/dev/null || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+
+  loki:
+    image: grafana/loki:3.5.3
+    container_name: dhub-ms-loki
+    restart: unless-stopped
+    command: -config.file=/etc/loki/config.yml
+    ports:
+      - "${LOKI_PORT:-3101}:3100"
+    volumes:
+      - ./monitoring/loki/config.yml:/etc/loki/config.yml:ro
+      - loki-data:/loki
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3100/ready >/dev/null || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+
+  promtail:
+    image: grafana/promtail:3.5.3
+    container_name: dhub-ms-promtail
+    restart: unless-stopped
+    command: -config.file=/etc/promtail/config.yml
+    ports:
+      - "${PROMTAIL_PORT:-9080}:9080"
+    volumes:
+      - ./monitoring/promtail/config.yml:/etc/promtail/config.yml:ro
+      - promtail-data:/tmp
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    depends_on:
+      loki:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:9080/ready >/dev/null || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+
+  grafana:
+    image: grafana/grafana:12.1.1
+    container_name: dhub-ms-grafana
+    restart: unless-stopped
+    ports:
+      - "${GRAFANA_PORT:-3001}:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-change-grafana-admin-password}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - ./monitoring/grafana/provisioning/datasources:/etc/grafana/provisioning/datasources:ro
+      - ./monitoring/grafana/provisioning/dashboards:/etc/grafana/provisioning/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    depends_on:
+      prometheus:
+        condition: service_healthy
+      loki:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3000/api/health >/dev/null || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+volumes:
+  ms-auth-data:
+  ms-doctor-data:
+  ms-doctor-redis-data:
+  ms-patient-data:
+  ms-availability-data:
+  ms-notification-data:
+  prometheus-data:
+  loki-data:
+  promtail-data:
+  grafana-data:

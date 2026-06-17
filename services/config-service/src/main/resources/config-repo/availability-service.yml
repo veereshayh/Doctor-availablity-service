@@ -1,0 +1,7 @@
+server:
+  port: 8084
+services:
+  doctor:
+    url: ${DOCTOR_SERVICE_URL:}
+  notification:
+    url: ${NOTIFICATION_SERVICE_URL:}

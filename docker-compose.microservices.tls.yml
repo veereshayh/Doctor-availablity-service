@@ -1,0 +1,23 @@
+# Optional HTTPS override for the microservices API Gateway.
+#
+# Usage:
+#   docker compose --env-file .env -f docker-compose.microservices.yml -f docker-compose.microservices.tls.yml up --build
+#
+# Create the keystore first and point GATEWAY_TLS_KEY_STORE_HOST_PATH to it.
+
+services:
+  api-gateway:
+    environment:
+      SERVER_PORT: ${GATEWAY_SERVER_PORT:-8443}
+      SERVER_SSL_ENABLED: "true"
+      SERVER_SSL_KEY_STORE: ${GATEWAY_TLS_KEY_STORE:-/run/secrets/gateway-keystore.p12}
+      SERVER_SSL_KEY_STORE_PASSWORD: ${GATEWAY_TLS_KEY_STORE_PASSWORD:-}
+      SERVER_SSL_KEY_STORE_TYPE: ${GATEWAY_TLS_KEY_STORE_TYPE:-PKCS12}
+      SERVER_SSL_KEY_ALIAS: ${GATEWAY_TLS_KEY_ALIAS:-dhub-gateway}
+      APP_GATEWAY_REQUIRE_HTTPS: ${APP_GATEWAY_REQUIRE_HTTPS:-true}
+      APP_GATEWAY_HSTS_ENABLED: ${APP_GATEWAY_HSTS_ENABLED:-true}
+      APP_GATEWAY_HSTS_MAX_AGE_SECONDS: ${APP_GATEWAY_HSTS_MAX_AGE_SECONDS:-31536000}
+    volumes:
+      - ${GATEWAY_TLS_KEY_STORE_HOST_PATH:-./secrets/gateway-keystore.p12}:${GATEWAY_TLS_KEY_STORE:-/run/secrets/gateway-keystore.p12}:ro
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-check-certificate -qO- https://localhost:${GATEWAY_SERVER_PORT:-8443}/actuator/health/readiness >/dev/null || exit 1"]

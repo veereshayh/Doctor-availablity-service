@@ -1,0 +1,16 @@
+target
+target-*
+.m2-repo*
+%M2REPO%
+%repo%
+.idea
+.settings
+.classpath
+.project
+.factorypath
+logs
+*.log
+frontend/node_modules
+frontend/dist
+uploads
+certs

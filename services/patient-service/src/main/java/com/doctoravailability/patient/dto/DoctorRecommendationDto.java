@@ -1,0 +1,21 @@
+package com.doctoravailability.patient.dto;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+
+public record DoctorRecommendationDto(
+		Long doctorId,
+		String doctorName,
+		String specilazation,
+		String hospitalName,
+		String hospitalAddress,
+		String city,
+		String doctorPhotoUrl,
+		LocalDate availableDate,
+		LocalTime startTime,
+		LocalTime endTime,
+		String availabilityStatus,
+		String patientMessage,
+		LocalDateTime lastUpdatedTime) {
+}

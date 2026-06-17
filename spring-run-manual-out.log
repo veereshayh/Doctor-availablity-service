@@ -1,0 +1,325 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------< com.docteravailabilty:docteravailabiltystatus >------------
+[INFO] Building docteravailabiltystatus 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] >>> spring-boot:4.0.5:run (default-cli) > test-compile @ docteravailabiltystatus >>>
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ docteravailabiltystatus ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 3 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ docteravailabiltystatus ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 73 source files with javac [debug parameters release 17] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ docteravailabiltystatus ---
+[INFO] Copying 1 resource from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ docteravailabiltystatus ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 10 source files with javac [debug parameters release 17] to target\test-classes
+[INFO] 
+[INFO] <<< spring-boot:4.0.5:run (default-cli) < test-compile @ docteravailabiltystatus <<<
+[INFO] 
+[INFO] 
+[INFO] --- spring-boot:4.0.5:run (default-cli) @ docteravailabiltystatus ---
+[INFO] Attaching agents: []
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.5)
+
+2026-04-10T13:08:16.038+05:30  INFO 29384 --- [docteravailabiltystatus] [           main] c.d.DocteravailabiltystatusApplication   : Starting DocteravailabiltystatusApplication using Java 17.0.11 with PID 29384 (E:\users\doctor-availability-service\docteravailabiltystatus\target\classes started by yalageri veeresha in E:\users\doctor-availability-service\docteravailabiltystatus)
+2026-04-10T13:08:16.042+05:30  INFO 29384 --- [docteravailabiltystatus] [           main] c.d.DocteravailabiltystatusApplication   : No active profile set, falling back to 1 default profile: "default"
+2026-04-10T13:08:17.117+05:30  INFO 29384 --- [docteravailabiltystatus] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-04-10T13:08:17.268+05:30  INFO 29384 --- [docteravailabiltystatus] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 136 ms. Found 8 JPA repository interfaces.
+2026-04-10T13:08:18.308+05:30  INFO 29384 --- [docteravailabiltystatus] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-04-10T13:08:18.323+05:30  INFO 29384 --- [docteravailabiltystatus] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-04-10T13:08:18.323+05:30  INFO 29384 --- [docteravailabiltystatus] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.20]
+2026-04-10T13:08:18.440+05:30  INFO 29384 --- [docteravailabiltystatus] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 2325 ms
+2026-04-10T13:08:18.645+05:30  INFO 29384 --- [docteravailabiltystatus] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-04-10T13:08:18.709+05:30  INFO 29384 --- [docteravailabiltystatus] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.2.7.Final
+2026-04-10T13:08:19.364+05:30  INFO 29384 --- [docteravailabiltystatus] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-04-10T13:08:19.404+05:30  INFO 29384 --- [docteravailabiltystatus] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-04-10T13:08:19.859+05:30  INFO 29384 --- [docteravailabiltystatus] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@3c4ad54
+2026-04-10T13:08:19.862+05:30  INFO 29384 --- [docteravailabiltystatus] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-04-10T13:08:19.957+05:30  WARN 29384 --- [docteravailabiltystatus] [           main] org.hibernate.orm.deprecation            : HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-04-10T13:08:19.997+05:30  INFO 29384 --- [docteravailabiltystatus] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/doctoravailabilityservice]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.45
+	Default catalog/schema: doctoravailabilityservice/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-04-10T13:08:21.983+05:30  INFO 29384 --- [docteravailabiltystatus] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-04-10T13:08:22.129+05:30  INFO 29384 --- [docteravailabiltystatus] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-04-10T13:08:22.234+05:30  INFO 29384 --- [docteravailabiltystatus] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-04-10T13:08:22.788+05:30  INFO 29384 --- [docteravailabiltystatus] [           main] eAuthenticationProviderManagerConfigurer : Global AuthenticationManager configured with AuthenticationProvider bean with name authenticationProvider
+2026-04-10T13:08:22.789+05:30  WARN 29384 --- [docteravailabiltystatus] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used by Spring Security for automatically configuring username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider. If the current configuration is intentional, to turn off this warning, increase the logging level of 'org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer' to ERROR
+2026-04-10T13:08:23.011+05:30  WARN 29384 --- [docteravailabiltystatus] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-04-10T13:08:23.850+05:30  WARN 29384 --- [docteravailabiltystatus] [           main] o.s.s.c.a.web.builders.WebSecurity       : You are asking Spring Security to ignore PathPattern [/auth/**]. This is not recommended -- please use permitAll via HttpSecurity#authorizeHttpRequests instead.
+2026-04-10T13:08:23.917+05:30  INFO 29384 --- [docteravailabiltystatus] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2026-04-10T13:08:23.926+05:30  INFO 29384 --- [docteravailabiltystatus] [           main] c.d.DocteravailabiltystatusApplication   : Started DocteravailabiltystatusApplication in 8.498 seconds (process running for 9.12)
+2026-04-10T13:08:39.426+05:30  INFO 29384 --- [docteravailabiltystatus] [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-04-10T13:08:39.427+05:30  INFO 29384 --- [docteravailabiltystatus] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-04-10T13:08:39.431+05:30  INFO 29384 --- [docteravailabiltystatus] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 3 ms
+2026-04-10T13:08:39.660+05:30  WARN 29384 --- [docteravailabiltystatus] [nio-8080-exec-1] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.http.converter.HttpMessageNotReadableException: JSON parse error: Unexpected character ('\' (code 92)): was expecting double-quote to start property name]
+2026-04-10T13:09:03.501+05:30  WARN 29384 --- [docteravailabiltystatus] [nio-8080-exec-2] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.http.converter.HttpMessageNotReadableException: JSON parse error: Unexpected character ('\' (code 92)): was expecting double-quote to start property name]
+Hibernate: 
+    select
+        au1_0.id 
+    from
+        auth_user au1_0 
+    where
+        au1_0.username=? 
+    limit
+        ?
+Hibernate: 
+    select
+        d1_0.docter_id,
+        d1_0.city,
+        d1_0.docter_name,
+        d1_0.hospital_id,
+        d1_0.hospital_name,
+        d1_0.specilazation 
+    from
+        docter d1_0 
+    where
+        d1_0.docter_id=?
+Hibernate: 
+    select
+        au1_0.id 
+    from
+        auth_user au1_0 
+    where
+        au1_0.username=? 
+    limit
+        ?
+Hibernate: 
+    select
+        au1_0.id 
+    from
+        auth_user au1_0 
+    where
+        au1_0.username=? 
+    limit
+        ?
+Hibernate: 
+    select
+        d1_0.docter_id,
+        d1_0.city,
+        d1_0.docter_name,
+        d1_0.hospital_id,
+        d1_0.hospital_name,
+        d1_0.specilazation 
+    from
+        docter d1_0 
+    where
+        d1_0.docter_id=?
+Hibernate: 
+    select
+        au1_0.id,
+        d1_0.docter_id,
+        d1_0.city,
+        d1_0.docter_name,
+        h1_0.id,
+        h1_0.address,
+        h1_0.city,
+        h1_0.hospital_name,
+        d1_0.hospital_id,
+        d1_0.hospital_name,
+        d1_0.specilazation,
+        au1_0.docter_id,
+        au1_0.enabled,
+        au1_0.password,
+        p1_0.id,
+        p1_0.city,
+        p1_0.email,
+        p1_0.mobile_number,
+        p1_0.notification_enabled,
+        p1_0.patient_name,
+        p1_0.preferred_notification_type,
+        au1_0.patient_id,
+        au1_0.role,
+        au1_0.username 
+    from
+        auth_user au1_0 
+    left join
+        docter d1_0 
+            on d1_0.docter_id=au1_0.docter_id 
+    left join
+        hospital h1_0 
+            on h1_0.id=d1_0.hospital_id 
+    left join
+        patient p1_0 
+            on p1_0.id=au1_0.patient_id 
+    where
+        au1_0.docter_id=?
+Hibernate: 
+    insert 
+    into
+        auth_user
+        (docter_id, enabled, password, patient_id, role, username) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        refresh_token
+        (created_at, expires_at, ip_address, last_used_at, revoked, revoked_at, token, user_agent, username) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?)
+2026-04-10T13:57:48.759+05:30  WARN 29384 --- [docteravailabiltystatus] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=40m58s649ms659탎700ns).
+Hibernate: 
+    select
+        au1_0.id,
+        au1_0.docter_id,
+        au1_0.enabled,
+        au1_0.password,
+        au1_0.patient_id,
+        au1_0.role,
+        au1_0.username 
+    from
+        auth_user au1_0 
+    where
+        au1_0.username=?
+Hibernate: 
+    select
+        d1_0.docter_id,
+        au1_0.id,
+        au1_0.docter_id,
+        au1_0.enabled,
+        au1_0.password,
+        p1_0.id,
+        p1_0.city,
+        p1_0.email,
+        p1_0.mobile_number,
+        p1_0.notification_enabled,
+        p1_0.patient_name,
+        p1_0.preferred_notification_type,
+        au1_0.patient_id,
+        au1_0.role,
+        au1_0.username,
+        d1_0.city,
+        d1_0.docter_name,
+        h1_0.id,
+        h1_0.address,
+        h1_0.city,
+        h1_0.hospital_name,
+        d1_0.hospital_id,
+        d1_0.hospital_name,
+        d1_0.specilazation 
+    from
+        docter d1_0 
+    left join
+        auth_user au1_0 
+            on d1_0.docter_id=au1_0.docter_id 
+    left join
+        patient p1_0 
+            on p1_0.id=au1_0.patient_id 
+    left join
+        hospital h1_0 
+            on h1_0.id=d1_0.hospital_id 
+    where
+        d1_0.docter_id=?
+Hibernate: 
+    select
+        au1_0.id 
+    from
+        auth_user au1_0 
+    where
+        au1_0.username=? 
+    limit
+        ?
+Hibernate: 
+    select
+        p1_0.id,
+        p1_0.city,
+        p1_0.email,
+        p1_0.mobile_number,
+        p1_0.notification_enabled,
+        p1_0.patient_name,
+        p1_0.preferred_notification_type 
+    from
+        patient p1_0 
+    where
+        p1_0.id=?
+Hibernate: 
+    select
+        au1_0.id,
+        d1_0.docter_id,
+        d1_0.city,
+        d1_0.docter_name,
+        h1_0.id,
+        h1_0.address,
+        h1_0.city,
+        h1_0.hospital_name,
+        d1_0.hospital_id,
+        d1_0.hospital_name,
+        d1_0.specilazation,
+        au1_0.docter_id,
+        au1_0.enabled,
+        au1_0.password,
+        p1_0.id,
+        p1_0.city,
+        p1_0.email,
+        p1_0.mobile_number,
+        p1_0.notification_enabled,
+        p1_0.patient_name,
+        p1_0.preferred_notification_type,
+        au1_0.patient_id,
+        au1_0.role,
+        au1_0.username 
+    from
+        auth_user au1_0 
+    left join
+        docter d1_0 
+            on d1_0.docter_id=au1_0.docter_id 
+    left join
+        hospital h1_0 
+            on h1_0.id=d1_0.hospital_id 
+    left join
+        patient p1_0 
+            on p1_0.id=au1_0.patient_id 
+    where
+        au1_0.patient_id=?
+Hibernate: 
+    insert 
+    into
+        auth_user
+        (docter_id, enabled, password, patient_id, role, username) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        refresh_token
+        (created_at, expires_at, ip_address, last_used_at, revoked, revoked_at, token, user_agent, username) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?)
+2026-04-10T15:03:14.024+05:30  WARN 29384 --- [docteravailabiltystatus] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=13m54s357ms366탎100ns).
+2026-04-10T17:43:08.273+05:30  WARN 29384 --- [docteravailabiltystatus] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=2h39m54s248ms910탎800ns).
+2026-04-10T18:00:33.929+05:30  WARN 29384 --- [docteravailabiltystatus] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=1m25s335ms669탎800ns).
+2026-04-10T18:11:28.526+05:30  WARN 29384 --- [docteravailabiltystatus] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=4m24s481ms642탎100ns).
+2026-04-10T19:00:03.963+05:30  WARN 29384 --- [docteravailabiltystatus] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=4m4s629ms61탎300ns).
+2026-04-10T20:40:32.428+05:30  WARN 29384 --- [docteravailabiltystatus] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=1h5m57s894ms881탎500ns).
+2026-04-10T22:23:51.947+05:30  WARN 29384 --- [docteravailabiltystatus] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=1h40m19s493ms779탎900ns).
+2026-04-11T09:08:51.109+05:30  WARN 29384 --- [docteravailabiltystatus] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=10h44m59s161ms508탎900ns).
+2026-04-11T09:29:24.829+05:30  WARN 29384 --- [docteravailabiltystatus] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=2m3s422ms113탎200ns).
+2026-04-11T09:32:31.459+05:30  WARN 29384 --- [docteravailabiltystatus] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=2m36s626ms122탎300ns).
+2026-04-11T09:36:24.245+05:30  WARN 29384 --- [docteravailabiltystatus] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=2m52s779ms535탎900ns).
+
+E:\users\doctor-availability-service\docteravailabiltystatus>

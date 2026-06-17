@@ -1,0 +1,5 @@
+server:
+  port: 8086
+services:
+  doctor:
+    url: ${DOCTOR_SERVICE_URL:}

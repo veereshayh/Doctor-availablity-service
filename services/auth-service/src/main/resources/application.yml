@@ -1,0 +1,105 @@
+spring:
+  application:
+    name: auth-service
+  config:
+    import: optional:configserver:${CONFIG_SERVICE_URL:http://config-service:8888}
+  cloud:
+    openfeign:
+      circuitbreaker:
+        enabled: true
+        alphanumeric-ids:
+          enabled: true
+      client:
+        config:
+          default:
+            connectTimeout: 3000
+            readTimeout: 5000
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:h2:mem:auth_service;MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1}
+    username: ${SPRING_DATASOURCE_USERNAME:sa}
+    password: ${SPRING_DATASOURCE_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: ${SPRING_JPA_HIBERNATE_DDL_AUTO:validate}
+    open-in-view: false
+  flyway:
+    enabled: ${SPRING_FLYWAY_ENABLED:true}
+    locations: classpath:db/migration
+    baseline-on-migrate: ${SPRING_FLYWAY_BASELINE_ON_MIGRATE:true}
+    baseline-version: 0
+server:
+  port: 8081
+management:
+  endpoint:
+    health:
+      show-details: always
+      probes:
+        enabled: true
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  health:
+    circuitbreakers:
+      enabled: true
+  metrics:
+    tags:
+      application: ${spring.application.name}
+  prometheus:
+    metrics:
+      export:
+        enabled: true
+app:
+  internal-service-token: ${APP_INTERNAL_SERVICE_TOKEN:change-this-internal-service-token}
+  registration-saga:
+    compensation-retry-ms: ${APP_REGISTRATION_SAGA_COMPENSATION_RETRY_MS:30000}
+  cors:
+    allowed-origins: ${APP_CORS_ALLOWED_ORIGINS:http://localhost:3000,http://127.0.0.1:3000}
+  cookies:
+    secure: ${APP_COOKIES_SECURE:false}
+    same-site: ${APP_COOKIES_SAME_SITE:Lax}
+    domain: ${APP_COOKIES_DOMAIN:}
+  jwt:
+    secret: ${APP_JWT_SECRET:change-this-dev-secret-at-least-32-characters-long}
+    expiration-ms: ${APP_JWT_EXPIRATION_MS:3600000}
+    refresh-expiration-ms: ${APP_JWT_REFRESH_EXPIRATION_MS:604800000}
+  security:
+    allow-default-dev-secret: ${APP_SECURITY_ALLOW_DEFAULT_DEV_SECRET:true}
+  admin:
+    bootstrap:
+      enabled: ${APP_ADMIN_BOOTSTRAP_ENABLED:false}
+      username: ${APP_ADMIN_BOOTSTRAP_USERNAME:}
+      password: ${APP_ADMIN_BOOTSTRAP_PASSWORD:}
+services:
+  doctor:
+    url: ${DOCTOR_SERVICE_URL:}
+  patient:
+    url: ${PATIENT_SERVICE_URL:}
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_CLIENT_SERVICEURL_DEFAULTZONE:http://eureka-service:8761/eureka/}
+    healthcheck:
+      enabled: true
+  instance:
+    prefer-ip-address: true
+    instance-id: ${spring.application.name}:${server.port}
+resilience4j:
+  circuitbreaker:
+    configs:
+      default:
+        slidingWindowType: COUNT_BASED
+        slidingWindowSize: 10
+        minimumNumberOfCalls: 5
+        permittedNumberOfCallsInHalfOpenState: 3
+        failureRateThreshold: 50
+        waitDurationInOpenState: 20s
+        automaticTransitionFromOpenToHalfOpenEnabled: true
+  timelimiter:
+    configs:
+      default:
+        timeoutDuration: 6s
+        cancelRunningFuture: true
+logging:
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} service=${spring.application.name} level=%-5level requestId=%X{requestId} path=%X{requestPath} method=%X{requestMethod} logger=%logger{36} - %msg%n"

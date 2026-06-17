@@ -1,0 +1,797 @@
+[INFO] Scanning for projects...
+Downloading from central: https://repo.maven.apache.org/maven2/org/cyclonedx/maven-metadata.xml
+Downloading from central: https://repo.maven.apache.org/maven2/org/flywaydb/maven-metadata.xml
+Downloading from central: https://repo.maven.apache.org/maven2/io/github/git-commit-id/maven-metadata.xml
+Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/boot/maven-metadata.xml
+Progress (1): 243 BProgress (2): 243 B | 255 BProgress (3): 243 B | 255 B | 234 BProgress (4): 243 B | 255 B | 234 B | 249 B                                           Downloaded from central: https://repo.maven.apache.org/maven2/org/cyclonedx/maven-metadata.xml (243 B at 682 B/s)
+Downloaded from central: https://repo.maven.apache.org/maven2/org/flywaydb/maven-metadata.xml (234 B at 653 B/s)
+Downloaded from central: https://repo.maven.apache.org/maven2/io/github/git-commit-id/maven-metadata.xml (255 B at 712 B/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/liquibase/maven-metadata.xml
+Downloading from central: https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/maven-metadata.xml
+Downloading from central: https://repo.maven.apache.org/maven2/org/jooq/maven-metadata.xml
+Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/boot/maven-metadata.xml (249 B at 691 B/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/graalvm/buildtools/maven-metadata.xml
+Progress (1): 375 BProgress (2): 375 B | 394 BProgress (3): 375 B | 394 B | 242 B                                   Downloaded from central: https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/maven-metadata.xml (375 B at 6.6 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-metadata.xml
+Downloaded from central: https://repo.maven.apache.org/maven2/org/liquibase/maven-metadata.xml (394 B at 6.7 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/codehaus/mojo/maven-metadata.xml
+Progress (2): 242 B | 398 B                           Downloaded from central: https://repo.maven.apache.org/maven2/org/graalvm/buildtools/maven-metadata.xml (242 B at 3.8 kB/s)
+Downloaded from central: https://repo.maven.apache.org/maven2/org/jooq/maven-metadata.xml (398 B at 5.6 kB/s)
+Progress (1): 4.6 kBProgress (1): 9.7 kBProgress (1): 14 kB                    Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-metadata.xml (14 kB at 242 kB/s)
+Progress (1): 3.1 kBProgress (1): 7.7 kBProgress (1): 12 kB Progress (1): 17 kBProgress (1): 20 kBProgress (1): 21 kB                   Downloaded from central: https://repo.maven.apache.org/maven2/org/codehaus/mojo/maven-metadata.xml (21 kB at 155 kB/s)
+[INFO] 
+[INFO] -----------< com.docteravailabilty:docteravailabiltystatus >------------
+[INFO] Building docteravailabiltystatus 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] >>> spring-boot:4.0.5:run (default-cli) > test-compile @ docteravailabiltystatus >>>
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ docteravailabiltystatus ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ docteravailabiltystatus ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ docteravailabiltystatus ---
+[INFO] skip non existing resourceDirectory E:\users\doctor-availability-service\docteravailabiltystatus\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ docteravailabiltystatus ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] <<< spring-boot:4.0.5:run (default-cli) < test-compile @ docteravailabiltystatus <<<
+[INFO] 
+[INFO] 
+[INFO] --- spring-boot:4.0.5:run (default-cli) @ docteravailabiltystatus ---
+Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-buildpack-platform/4.0.5/spring-boot-buildpack-platform-4.0.5.jar
+Progress (1): 0.9/330 kBProgress (1): 2.3/330 kBProgress (1): 3.6/330 kBProgress (1): 5.0/330 kBProgress (1): 6.4/330 kBProgress (1): 7.7/330 kBProgress (1): 9.1/330 kBProgress (1): 10/330 kB Progress (1): 12/330 kBProgress (1): 12/330 kBProgress (1): 14/330 kBProgress (1): 15/330 kBProgress (1): 16/330 kBProgress (1): 18/330 kBProgress (1): 19/330 kBProgress (1): 21/330 kBProgress (1): 22/330 kBProgress (1): 23/330 kBProgress (1): 25/330 kBProgress (1): 26/330 kBProgress (1): 27/330 kBProgress (1): 29/330 kBProgress (1): 30/330 kBProgress (1): 31/330 kBProgress (1): 33/330 kBProgress (1): 34/330 kBProgress (1): 36/330 kBProgress (1): 37/330 kBProgress (1): 38/330 kBProgress (1): 40/330 kBProgress (1): 41/330 kBProgress (1): 42/330 kBProgress (1): 47/330 kBProgress (1): 51/330 kBProgress (1): 55/330 kBProgress (1): 59/330 kBProgress (1): 64/330 kBProgress (1): 68/330 kBProgress (1): 72/330 kBProgress (1): 76/330 kBProgress (1): 80/330 kBProgress (1): 85/330 kBProgress (1): 89/330 kBProgress (1): 93/330 kBProgress (1): 97/330 kBProgress (1): 102/330 kBProgress (1): 106/330 kBProgress (1): 110/330 kBProgress (1): 114/330 kBProgress (1): 119/330 kBProgress (1): 123/330 kBProgress (1): 127/330 kBProgress (1): 131/330 kBProgress (1): 135/330 kBProgress (1): 140/330 kBProgress (1): 144/330 kBProgress (1): 148/330 kBProgress (1): 152/330 kBProgress (1): 157/330 kBProgress (1): 161/330 kBProgress (1): 165/330 kBProgress (1): 169/330 kBProgress (1): 173/330 kBProgress (1): 178/330 kBProgress (1): 182/330 kBProgress (1): 186/330 kBProgress (1): 190/330 kBProgress (1): 195/330 kBProgress (1): 199/330 kBProgress (1): 203/330 kBProgress (1): 207/330 kBProgress (1): 212/330 kBProgress (1): 228/330 kBProgress (1): 244/330 kBProgress (1): 258/330 kBProgress (1): 274/330 kBProgress (1): 291/330 kBProgress (1): 307/330 kBProgress (1): 324/330 kBProgress (1): 330 kB                        Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-buildpack-platform/4.0.5/spring-boot-buildpack-platform-4.0.5.jar (330 kB at 1.7 MB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/apache/httpcomponents/client5/httpclient5/5.5.2/httpclient5-5.5.2.jar
+Downloading from central: https://repo.maven.apache.org/maven2/org/apache/httpcomponents/core5/httpcore5/5.3.6/httpcore5-5.3.6.jar
+Downloading from central: https://repo.maven.apache.org/maven2/org/apache/httpcomponents/core5/httpcore5-h2/5.3.6/httpcore5-h2-5.3.6.jar
+Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-loader-tools/4.0.5/spring-boot-loader-tools-4.0.5.jar
+Progress (1): 0.9/243 kBProgress (1): 2.3/243 kBProgress (1): 3.6/243 kBProgress (1): 5.0/243 kBProgress (1): 6.4/243 kBProgress (1): 7.7/243 kBProgress (1): 9.1/243 kBProgress (1): 10/243 kB Progress (1): 12/243 kBProgress (1): 13/243 kBProgress (1): 15/243 kBProgress (1): 16/243 kBProgress (1): 17/243 kBProgress (1): 19/243 kBProgress (1): 20/243 kBProgress (1): 21/243 kBProgress (1): 23/243 kBProgress (1): 24/243 kBProgress (1): 26/243 kBProgress (1): 27/243 kBProgress (2): 27/243 kB | 0.9/961 kBProgress (2): 27/243 kB | 2.3/961 kBProgress (2): 27/243 kB | 3.6/961 kBProgress (2): 27/243 kB | 5.0/961 kBProgress (2): 27/243 kB | 6.4/961 kBProgress (2): 27/243 kB | 7.7/961 kBProgress (2): 27/243 kB | 9.1/961 kBProgress (2): 28/243 kB | 9.1/961 kBProgress (2): 28/243 kB | 10/961 kB Progress (2): 30/243 kB | 10/961 kBProgress (2): 31/243 kB | 10/961 kBProgress (2): 31/243 kB | 12/961 kBProgress (2): 32/243 kB | 12/961 kBProgress (2): 32/243 kB | 13/961 kBProgress (2): 32/243 kB | 15/961 kBProgress (2): 33/243 kB | 15/961 kBProgress (2): 33/243 kB | 16/961 kBProgress (2): 35/243 kB | 16/961 kBProgress (2): 35/243 kB | 17/961 kBProgress (2): 36/243 kB | 17/961 kBProgress (2): 36/243 kB | 19/961 kBProgress (2): 38/243 kB | 19/961 kBProgress (2): 38/243 kB | 20/961 kBProgress (2): 39/243 kB | 20/961 kBProgress (2): 39/243 kB | 21/961 kBProgress (2): 40/243 kB | 21/961 kBProgress (2): 40/243 kB | 23/961 kBProgress (2): 42/243 kB | 23/961 kBProgress (2): 42/243 kB | 24/961 kBProgress (2): 43/243 kB | 24/961 kBProgress (2): 43/243 kB | 26/961 kBProgress (2): 44/243 kB | 26/961 kBProgress (2): 44/243 kB | 27/961 kBProgress (2): 46/243 kB | 27/961 kBProgress (2): 46/243 kB | 28/961 kBProgress (2): 46/243 kB | 30/961 kBProgress (2): 46/243 kB | 31/961 kBProgress (2): 50/243 kB | 31/961 kBProgress (2): 50/243 kB | 32/961 kBProgress (2): 54/243 kB | 32/961 kBProgress (2): 54/243 kB | 34/961 kBProgress (2): 58/243 kB | 34/961 kBProgress (2): 58/243 kB | 35/961 kBProgress (2): 58/243 kB | 36/961 kBProgress (2): 63/243 kB | 36/961 kBProgress (2): 63/243 kB | 38/961 kBProgress (2): 63/243 kB | 39/961 kBProgress (2): 63/243 kB | 41/961 kBProgress (2): 63/243 kB | 42/961 kBProgress (2): 63/243 kB | 43/961 kBProgress (2): 63/243 kB | 45/961 kBProgress (2): 63/243 kB | 46/961 kBProgress (2): 63/243 kB | 47/961 kBProgress (2): 63/243 kB | 49/961 kBProgress (2): 63/243 kB | 50/961 kBProgress (2): 63/243 kB | 54/961 kBProgress (2): 63/243 kB | 59/961 kBProgress (2): 63/243 kB | 63/961 kBProgress (3): 63/243 kB | 63/961 kB | 0.9/340 kBProgress (3): 63/243 kB | 63/961 kB | 2.3/340 kBProgress (3): 63/243 kB | 63/961 kB | 3.6/340 kBProgress (3): 63/243 kB | 63/961 kB | 5.0/340 kBProgress (3): 63/243 kB | 63/961 kB | 6.4/340 kBProgress (3): 63/243 kB | 63/961 kB | 7.7/340 kBProgress (3): 63/243 kB | 63/961 kB | 9.1/340 kBProgress (3): 63/243 kB | 63/961 kB | 10/340 kB Progress (3): 63/243 kB | 63/961 kB | 12/340 kBProgress (3): 63/243 kB | 63/961 kB | 13/340 kBProgress (3): 63/243 kB | 63/961 kB | 14/340 kBProgress (3): 63/243 kB | 63/961 kB | 16/340 kBProgress (3): 63/243 kB | 63/961 kB | 17/340 kBProgress (3): 63/243 kB | 63/961 kB | 18/340 kBProgress (3): 63/243 kB | 63/961 kB | 20/340 kBProgress (3): 63/243 kB | 63/961 kB | 21/340 kBProgress (3): 63/243 kB | 63/961 kB | 23/340 kBProgress (3): 63/243 kB | 63/961 kB | 24/340 kBProgress (3): 63/243 kB | 63/961 kB | 25/340 kBProgress (3): 63/243 kB | 63/961 kB | 27/340 kBProgress (3): 63/243 kB | 63/961 kB | 28/340 kBProgress (3): 63/243 kB | 63/961 kB | 29/340 kBProgress (3): 63/243 kB | 63/961 kB | 31/340 kBProgress (4): 63/243 kB | 63/961 kB | 31/340 kB | 7.7/909 kBProgress (4): 63/243 kB | 63/961 kB | 32/340 kB | 7.7/909 kBProgress (4): 63/243 kB | 63/961 kB | 32/340 kB | 16/909 kB Progress (4): 63/243 kB | 63/961 kB | 33/340 kB | 16/909 kBProgress (4): 63/243 kB | 63/961 kB | 35/340 kB | 16/909 kBProgress (4): 63/243 kB | 63/961 kB | 36/340 kB | 16/909 kBProgress (4): 63/243 kB | 63/961 kB | 36/340 kB | 32/909 kBProgress (4): 63/243 kB | 63/961 kB | 38/340 kB | 32/909 kBProgress (4): 63/243 kB | 63/961 kB | 39/340 kB | 32/909 kBProgress (4): 63/243 kB | 63/961 kB | 40/340 kB | 32/909 kBProgress (4): 63/243 kB | 63/961 kB | 42/340 kB | 32/909 kBProgress (4): 63/243 kB | 63/961 kB | 43/340 kB | 32/909 kBProgress (4): 63/243 kB | 63/961 kB | 43/340 kB | 49/909 kBProgress (4): 63/243 kB | 63/961 kB | 44/340 kB | 49/909 kBProgress (4): 63/243 kB | 63/961 kB | 44/340 kB | 65/909 kBProgress (4): 63/243 kB | 63/961 kB | 46/340 kB | 65/909 kBProgress (4): 63/243 kB | 63/961 kB | 46/340 kB | 66/909 kBProgress (4): 63/243 kB | 63/961 kB | 47/340 kB | 66/909 kBProgress (4): 63/243 kB | 63/961 kB | 49/340 kB | 66/909 kBProgress (4): 63/243 kB | 63/961 kB | 50/340 kB | 66/909 kBProgress (4): 63/243 kB | 63/961 kB | 54/340 kB | 66/909 kBProgress (4): 67/243 kB | 63/961 kB | 54/340 kB | 66/909 kBProgress (4): 67/243 kB | 63/961 kB | 54/340 kB | 82/909 kBProgress (4): 67/243 kB | 63/961 kB | 58/340 kB | 82/909 kBProgress (4): 67/243 kB | 63/961 kB | 63/340 kB | 82/909 kBProgress (4): 67/243 kB | 63/961 kB | 63/340 kB | 98/909 kBProgress (4): 67/243 kB | 63/961 kB | 63/340 kB | 115/909 kBProgress (4): 71/243 kB | 63/961 kB | 63/340 kB | 115/909 kBProgress (4): 71/243 kB | 63/961 kB | 63/340 kB | 131/909 kBProgress (4): 75/243 kB | 63/961 kB | 63/340 kB | 131/909 kBProgress (4): 80/243 kB | 63/961 kB | 63/340 kB | 131/909 kBProgress (4): 84/243 kB | 63/961 kB | 63/340 kB | 131/909 kBProgress (4): 84/243 kB | 63/961 kB | 63/340 kB | 147/909 kBProgress (4): 88/243 kB | 63/961 kB | 63/340 kB | 147/909 kBProgress (4): 92/243 kB | 63/961 kB | 63/340 kB | 147/909 kBProgress (4): 96/243 kB | 63/961 kB | 63/340 kB | 147/909 kBProgress (4): 96/243 kB | 67/961 kB | 63/340 kB | 147/909 kBProgress (4): 101/243 kB | 67/961 kB | 63/340 kB | 147/909 kBProgress (4): 101/243 kB | 67/961 kB | 63/340 kB | 164/909 kBProgress (4): 105/243 kB | 67/961 kB | 63/340 kB | 164/909 kBProgress (4): 109/243 kB | 67/961 kB | 63/340 kB | 164/909 kBProgress (4): 113/243 kB | 67/961 kB | 63/340 kB | 164/909 kBProgress (4): 113/243 kB | 67/961 kB | 63/340 kB | 180/909 kBProgress (4): 118/243 kB | 67/961 kB | 63/340 kB | 180/909 kBProgress (4): 122/243 kB | 67/961 kB | 63/340 kB | 180/909 kBProgress (4): 122/243 kB | 67/961 kB | 63/340 kB | 197/909 kBProgress (4): 126/243 kB | 67/961 kB | 63/340 kB | 197/909 kBProgress (4): 130/243 kB | 67/961 kB | 63/340 kB | 197/909 kBProgress (4): 135/243 kB | 67/961 kB | 63/340 kB | 197/909 kBProgress (4): 139/243 kB | 67/961 kB | 63/340 kB | 197/909 kBProgress (4): 139/243 kB | 71/961 kB | 63/340 kB | 197/909 kBProgress (4): 143/243 kB | 71/961 kB | 63/340 kB | 197/909 kBProgress (4): 143/243 kB | 76/961 kB | 63/340 kB | 197/909 kBProgress (4): 147/243 kB | 76/961 kB | 63/340 kB | 197/909 kBProgress (4): 147/243 kB | 80/961 kB | 63/340 kB | 197/909 kBProgress (4): 147/243 kB | 80/961 kB | 63/340 kB | 213/909 kBProgress (4): 151/243 kB | 80/961 kB | 63/340 kB | 213/909 kBProgress (4): 151/243 kB | 84/961 kB | 63/340 kB | 213/909 kBProgress (4): 151/243 kB | 88/961 kB | 63/340 kB | 213/909 kBProgress (4): 156/243 kB | 88/961 kB | 63/340 kB | 213/909 kBProgress (4): 156/243 kB | 92/961 kB | 63/340 kB | 213/909 kBProgress (4): 156/243 kB | 92/961 kB | 63/340 kB | 229/909 kBProgress (4): 160/243 kB | 92/961 kB | 63/340 kB | 229/909 kBProgress (4): 163/243 kB | 92/961 kB | 63/340 kB | 229/909 kBProgress (4): 163/243 kB | 97/961 kB | 63/340 kB | 229/909 kBProgress (4): 167/243 kB | 97/961 kB | 63/340 kB | 229/909 kBProgress (4): 167/243 kB | 101/961 kB | 63/340 kB | 229/909 kBProgress (4): 172/243 kB | 101/961 kB | 63/340 kB | 229/909 kBProgress (4): 172/243 kB | 105/961 kB | 63/340 kB | 229/909 kBProgress (4): 176/243 kB | 105/961 kB | 63/340 kB | 229/909 kBProgress (4): 176/243 kB | 109/961 kB | 63/340 kB | 229/909 kBProgress (4): 180/243 kB | 109/961 kB | 63/340 kB | 229/909 kBProgress (4): 180/243 kB | 109/961 kB | 63/340 kB | 246/909 kBProgress (4): 180/243 kB | 114/961 kB | 63/340 kB | 246/909 kBProgress (4): 180/243 kB | 118/961 kB | 63/340 kB | 246/909 kBProgress (4): 180/243 kB | 118/961 kB | 63/340 kB | 262/909 kBProgress (4): 180/243 kB | 118/961 kB | 63/340 kB | 279/909 kBProgress (4): 180/243 kB | 122/961 kB | 63/340 kB | 279/909 kBProgress (4): 180/243 kB | 126/961 kB | 63/340 kB | 279/909 kBProgress (4): 180/243 kB | 127/961 kB | 63/340 kB | 279/909 kBProgress (4): 180/243 kB | 127/961 kB | 63/340 kB | 295/909 kBProgress (4): 180/243 kB | 127/961 kB | 67/340 kB | 295/909 kBProgress (4): 180/243 kB | 127/961 kB | 71/340 kB | 295/909 kBProgress (4): 180/243 kB | 127/961 kB | 71/340 kB | 311/909 kBProgress (4): 180/243 kB | 127/961 kB | 75/340 kB | 311/909 kBProgress (4): 180/243 kB | 127/961 kB | 75/340 kB | 328/909 kBProgress (4): 180/243 kB | 127/961 kB | 75/340 kB | 344/909 kBProgress (4): 180/243 kB | 127/961 kB | 79/340 kB | 344/909 kBProgress (4): 180/243 kB | 127/961 kB | 79/340 kB | 360/909 kBProgress (4): 180/243 kB | 127/961 kB | 84/340 kB | 360/909 kBProgress (4): 184/243 kB | 127/961 kB | 84/340 kB | 360/909 kBProgress (4): 184/243 kB | 127/961 kB | 88/340 kB | 360/909 kBProgress (4): 188/243 kB | 127/961 kB | 88/340 kB | 360/909 kBProgress (4): 188/243 kB | 127/961 kB | 92/340 kB | 360/909 kBProgress (4): 188/243 kB | 127/961 kB | 96/340 kB | 360/909 kBProgress (4): 193/243 kB | 127/961 kB | 96/340 kB | 360/909 kBProgress (4): 193/243 kB | 127/961 kB | 101/340 kB | 360/909 kBProgress (4): 193/243 kB | 127/961 kB | 101/340 kB | 377/909 kBProgress (4): 193/243 kB | 127/961 kB | 105/340 kB | 377/909 kBProgress (4): 197/243 kB | 127/961 kB | 105/340 kB | 377/909 kBProgress (4): 197/243 kB | 127/961 kB | 109/340 kB | 377/909 kBProgress (4): 201/243 kB | 127/961 kB | 109/340 kB | 377/909 kBProgress (4): 205/243 kB | 127/961 kB | 109/340 kB | 377/909 kBProgress (4): 205/243 kB | 127/961 kB | 109/340 kB | 393/909 kBProgress (4): 210/243 kB | 127/961 kB | 109/340 kB | 393/909 kBProgress (4): 214/243 kB | 127/961 kB | 109/340 kB | 393/909 kBProgress (4): 214/243 kB | 127/961 kB | 113/340 kB | 393/909 kBProgress (4): 214/243 kB | 127/961 kB | 115/340 kB | 393/909 kBProgress (4): 214/243 kB | 127/961 kB | 119/340 kB | 393/909 kBProgress (4): 214/243 kB | 127/961 kB | 123/340 kB | 393/909 kBProgress (4): 214/243 kB | 127/961 kB | 123/340 kB | 410/909 kBProgress (4): 214/243 kB | 127/961 kB | 127/340 kB | 410/909 kBProgress (4): 214/243 kB | 131/961 kB | 127/340 kB | 410/909 kBProgress (4): 230/243 kB | 131/961 kB | 127/340 kB | 410/909 kBProgress (4): 230/243 kB | 135/961 kB | 127/340 kB | 410/909 kBProgress (4): 230/243 kB | 135/961 kB | 127/340 kB | 426/909 kBProgress (4): 230/243 kB | 140/961 kB | 127/340 kB | 426/909 kBProgress (4): 243 kB | 140/961 kB | 127/340 kB | 426/909 kB    Progress (4): 243 kB | 144/961 kB | 127/340 kB | 426/909 kBProgress (4): 243 kB | 144/961 kB | 127/340 kB | 442/909 kBProgress (4): 243 kB | 148/961 kB | 127/340 kB | 442/909 kBProgress (4): 243 kB | 152/961 kB | 127/340 kB | 442/909 kBProgress (4): 243 kB | 157/961 kB | 127/340 kB | 442/909 kBProgress (4): 243 kB | 157/961 kB | 127/340 kB | 459/909 kBProgress (4): 243 kB | 157/961 kB | 127/340 kB | 475/909 kBProgress (4): 243 kB | 157/961 kB | 127/340 kB | 492/909 kB                                                           Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/httpcomponents/core5/httpcore5-h2/5.3.6/httpcore5-h2-5.3.6.jar (243 kB at 1.5 MB/s)
+Progress (3): 161/961 kB | 127/340 kB | 492/909 kBProgress (3): 165/961 kB | 127/340 kB | 492/909 kBProgress (3): 165/961 kB | 127/340 kB | 508/909 kBProgress (3): 169/961 kB | 127/340 kB | 508/909 kBProgress (3): 173/961 kB | 127/340 kB | 508/909 kBProgress (3): 178/961 kB | 127/340 kB | 508/909 kBProgress (3): 178/961 kB | 127/340 kB | 524/909 kBProgress (3): 178/961 kB | 127/340 kB | 541/909 kBProgress (3): 182/961 kB | 127/340 kB | 541/909 kBProgress (3): 186/961 kB | 127/340 kB | 541/909 kBProgress (3): 190/961 kB | 127/340 kB | 541/909 kBProgress (3): 195/961 kB | 127/340 kB | 541/909 kBProgress (3): 195/961 kB | 127/340 kB | 557/909 kBProgress (3): 195/961 kB | 127/340 kB | 573/909 kBProgress (3): 195/961 kB | 127/340 kB | 590/909 kBProgress (3): 195/961 kB | 127/340 kB | 606/909 kBProgress (3): 195/961 kB | 127/340 kB | 623/909 kBProgress (3): 199/961 kB | 127/340 kB | 623/909 kBProgress (3): 199/961 kB | 127/340 kB | 639/909 kBProgress (3): 203/961 kB | 127/340 kB | 639/909 kBProgress (3): 207/961 kB | 127/340 kB | 639/909 kBProgress (3): 212/961 kB | 127/340 kB | 639/909 kBProgress (3): 216/961 kB | 127/340 kB | 639/909 kBProgress (3): 216/961 kB | 127/340 kB | 655/909 kBProgress (3): 232/961 kB | 127/340 kB | 655/909 kBProgress (3): 249/961 kB | 127/340 kB | 655/909 kBProgress (3): 249/961 kB | 131/340 kB | 655/909 kBProgress (3): 249/961 kB | 135/340 kB | 655/909 kBProgress (3): 249/961 kB | 139/340 kB | 655/909 kBProgress (3): 249/961 kB | 139/340 kB | 672/909 kBProgress (3): 249/961 kB | 139/340 kB | 688/909 kBProgress (3): 249/961 kB | 139/340 kB | 705/909 kBProgress (3): 249/961 kB | 139/340 kB | 721/909 kBProgress (3): 249/961 kB | 139/340 kB | 737/909 kBProgress (3): 249/961 kB | 139/340 kB | 754/909 kBProgress (3): 249/961 kB | 139/340 kB | 770/909 kBProgress (3): 249/961 kB | 143/340 kB | 770/909 kBProgress (3): 249/961 kB | 148/340 kB | 770/909 kBProgress (3): 249/961 kB | 148/340 kB | 786/909 kBProgress (3): 249/961 kB | 152/340 kB | 786/909 kBProgress (3): 249/961 kB | 156/340 kB | 786/909 kBProgress (3): 249/961 kB | 156/340 kB | 803/909 kBProgress (3): 249/961 kB | 160/340 kB | 803/909 kBProgress (3): 249/961 kB | 165/340 kB | 803/909 kBProgress (3): 249/961 kB | 169/340 kB | 803/909 kBProgress (3): 249/961 kB | 173/340 kB | 803/909 kBProgress (3): 249/961 kB | 177/340 kB | 803/909 kBProgress (3): 249/961 kB | 182/340 kB | 803/909 kBProgress (3): 249/961 kB | 186/340 kB | 803/909 kBProgress (3): 249/961 kB | 190/340 kB | 803/909 kBProgress (3): 249/961 kB | 194/340 kB | 803/909 kBProgress (3): 249/961 kB | 198/340 kB | 803/909 kBProgress (3): 249/961 kB | 203/340 kB | 803/909 kBProgress (3): 249/961 kB | 207/340 kB | 803/909 kBProgress (3): 249/961 kB | 211/340 kB | 803/909 kBProgress (3): 249/961 kB | 215/340 kB | 803/909 kBProgress (3): 249/961 kB | 215/340 kB | 819/909 kBProgress (3): 258/961 kB | 215/340 kB | 819/909 kBProgress (3): 258/961 kB | 232/340 kB | 819/909 kBProgress (3): 258/961 kB | 232/340 kB | 836/909 kBProgress (3): 258/961 kB | 232/340 kB | 852/909 kBProgress (3): 274/961 kB | 232/340 kB | 852/909 kBProgress (3): 274/961 kB | 232/340 kB | 868/909 kBProgress (3): 274/961 kB | 248/340 kB | 868/909 kBProgress (3): 274/961 kB | 248/340 kB | 885/909 kBProgress (3): 274/961 kB | 248/340 kB | 901/909 kBProgress (3): 274/961 kB | 248/340 kB | 909 kB                                                  Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/httpcomponents/core5/httpcore5/5.3.6/httpcore5-5.3.6.jar (909 kB at 3.9 MB/s)
+Progress (2): 274/961 kB | 265/340 kBProgress (2): 274/961 kB | 270/340 kBProgress (2): 274/961 kB | 287/340 kBProgress (2): 274/961 kB | 303/340 kBProgress (2): 274/961 kB | 319/340 kBProgress (2): 274/961 kB | 336/340 kBProgress (2): 291/961 kB | 336/340 kBProgress (2): 291/961 kB | 340 kB    Progress (2): 307/961 kB | 340 kBProgress (2): 324/961 kB | 340 kBProgress (2): 335/961 kB | 340 kBProgress (2): 352/961 kB | 340 kBProgress (2): 368/961 kB | 340 kBProgress (2): 384/961 kB | 340 kBProgress (2): 401/961 kB | 340 kBProgress (2): 417/961 kB | 340 kBProgress (2): 434/961 kB | 340 kBProgress (2): 450/961 kB | 340 kBProgress (2): 466/961 kB | 340 kBProgress (2): 483/961 kB | 340 kBProgress (2): 499/961 kB | 340 kBProgress (2): 515/961 kB | 340 kB                                 Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-loader-tools/4.0.5/spring-boot-loader-tools-4.0.5.jar (340 kB at 1.3 MB/s)
+Progress (1): 532/961 kBProgress (1): 548/961 kBProgress (1): 565/961 kBProgress (1): 581/961 kBProgress (1): 597/961 kBProgress (1): 614/961 kBProgress (1): 630/961 kBProgress (1): 647/961 kBProgress (1): 663/961 kBProgress (1): 670/961 kBProgress (1): 687/961 kBProgress (1): 703/961 kBProgress (1): 720/961 kBProgress (1): 736/961 kBProgress (1): 752/961 kBProgress (1): 769/961 kBProgress (1): 785/961 kBProgress (1): 802/961 kBProgress (1): 818/961 kBProgress (1): 834/961 kBProgress (1): 851/961 kBProgress (1): 867/961 kBProgress (1): 883/961 kBProgress (1): 900/961 kBProgress (1): 916/961 kBProgress (1): 933/961 kBProgress (1): 949/961 kBProgress (1): 961 kB                        Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/httpcomponents/client5/httpclient5/5.5.2/httpclient5-5.5.2.jar (961 kB at 2.6 MB/s)
+[INFO] Attaching agents: []
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.5)
+
+2026-04-08T11:15:05.950+05:30  INFO 15964 --- [docteravailabiltystatus] [           main] c.d.DocteravailabiltystatusApplication   : Starting DocteravailabiltystatusApplication using Java 17.0.11 with PID 15964 (E:\users\doctor-availability-service\docteravailabiltystatus\target\classes started by yalageri veeresha in E:\users\doctor-availability-service\docteravailabiltystatus)
+2026-04-08T11:15:05.953+05:30  INFO 15964 --- [docteravailabiltystatus] [           main] c.d.DocteravailabiltystatusApplication   : No active profile set, falling back to 1 default profile: "default"
+2026-04-08T11:15:06.360+05:30  INFO 15964 --- [docteravailabiltystatus] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-04-08T11:15:06.406+05:30  INFO 15964 --- [docteravailabiltystatus] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 40 ms. Found 6 JPA repository interfaces.
+2026-04-08T11:15:06.744+05:30  INFO 15964 --- [docteravailabiltystatus] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-04-08T11:15:06.752+05:30  INFO 15964 --- [docteravailabiltystatus] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-04-08T11:15:06.753+05:30  INFO 15964 --- [docteravailabiltystatus] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.20]
+2026-04-08T11:15:06.800+05:30  INFO 15964 --- [docteravailabiltystatus] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 814 ms
+2026-04-08T11:15:06.933+05:30  INFO 15964 --- [docteravailabiltystatus] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-04-08T11:15:06.964+05:30  INFO 15964 --- [docteravailabiltystatus] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.2.7.Final
+2026-04-08T11:15:07.271+05:30  INFO 15964 --- [docteravailabiltystatus] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-04-08T11:15:07.298+05:30  INFO 15964 --- [docteravailabiltystatus] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-04-08T11:15:07.495+05:30  INFO 15964 --- [docteravailabiltystatus] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@1eb6037d
+2026-04-08T11:15:07.496+05:30  INFO 15964 --- [docteravailabiltystatus] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-04-08T11:15:07.542+05:30  WARN 15964 --- [docteravailabiltystatus] [           main] org.hibernate.orm.deprecation            : HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-04-08T11:15:07.554+05:30  INFO 15964 --- [docteravailabiltystatus] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/doctoravailabilityservice]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.45
+	Default catalog/schema: doctoravailabilityservice/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-04-08T11:15:08.134+05:30  INFO 15964 --- [docteravailabiltystatus] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+Hibernate: 
+    alter table docter 
+       add column id bigint not null auto_increment
+2026-04-08T11:15:08.213+05:30  WARN 15964 --- [docteravailabiltystatus] [           main] o.h.t.s.i.ExceptionHandlerLoggedImpl     : GenerationTarget encountered exception accepting command : Error executing DDL "
+    alter table docter 
+       add column id bigint not null auto_increment" via JDBC [Incorrect table definition; there can be only one auto column and it must be defined as a key]
+
+org.hibernate.tool.schema.spi.CommandAcceptanceException: Error executing DDL "
+    alter table docter 
+       add column id bigint not null auto_increment" via JDBC [Incorrect table definition; there can be only one auto column and it must be defined as a key]
+	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.accept(GenerationTargetToDatabase.java:81) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.applySqlString(AbstractSchemaMigrator.java:566) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.applySqlStrings(AbstractSchemaMigrator.java:506) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.migrateTable(AbstractSchemaMigrator.java:324) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.tool.schema.internal.GroupedSchemaMigratorImpl.performTablesMigration(GroupedSchemaMigratorImpl.java:84) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.performMigration(AbstractSchemaMigrator.java:220) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.doMigration(AbstractSchemaMigrator.java:96) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.performDatabaseAction(SchemaManagementToolCoordinator.java:269) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.lambda$process$1(SchemaManagementToolCoordinator.java:101) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at java.base/java.util.HashMap.forEach(HashMap.java:1421) ~[na:na]
+	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.process(SchemaManagementToolCoordinator.java:100) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.boot.internal.SessionFactoryObserverForSchemaExport.sessionFactoryCreated(SessionFactoryObserverForSchemaExport.java:35) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.internal.SessionFactoryObserverChain.sessionFactoryCreated(SessionFactoryObserverChain.java:33) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.internal.SessionFactoryImpl.<init>(SessionFactoryImpl.java:323) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.internal.SessionFactoryRegistry.instantiateSessionFactory(SessionFactoryRegistry.java:64) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.boot.internal.SessionFactoryBuilderImpl.build(SessionFactoryBuilderImpl.java:437) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.build(EntityManagerFactoryBuilderImpl.java:1456) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider.createContainerEntityManagerFactory(SpringHibernateJpaPersistenceProvider.java:93) ~[spring-orm-7.0.6.jar:7.0.6]
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.createNativeEntityManagerFactory(LocalContainerEntityManagerFactoryBean.java:443) ~[spring-orm-7.0.6.jar:7.0.6]
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:436) ~[spring-orm-7.0.6.jar:7.0.6]
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.afterPropertiesSet(AbstractEntityManagerFactoryBean.java:411) ~[spring-orm-7.0.6.jar:7.0.6]
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.afterPropertiesSet(LocalContainerEntityManagerFactoryBean.java:419) ~[spring-orm-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1864) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1813) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:603) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:525) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:333) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:371) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:331) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:201) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:977) ~[spring-context-7.0.6.jar:7.0.6]
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:621) ~[spring-context-7.0.6.jar:7.0.6]
+	at org.springframework.boot.web.server.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:143) ~[spring-boot-web-server-4.0.5.jar:4.0.5]
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:756) ~[spring-boot-4.0.5.jar:4.0.5]
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:445) ~[spring-boot-4.0.5.jar:4.0.5]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:321) ~[spring-boot-4.0.5.jar:4.0.5]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1365) ~[spring-boot-4.0.5.jar:4.0.5]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1354) ~[spring-boot-4.0.5.jar:4.0.5]
+	at com.docteravailbity.DocteravailabiltystatusApplication.main(DocteravailabiltystatusApplication.java:10) ~[classes/:na]
+Caused by: java.sql.SQLSyntaxErrorException: Incorrect table definition; there can be only one auto column and it must be defined as a key
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:112) ~[mysql-connector-j-9.6.0.jar:9.6.0]
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:114) ~[mysql-connector-j-9.6.0.jar:9.6.0]
+	at com.mysql.cj.jdbc.StatementImpl.executeInternal(StatementImpl.java:839) ~[mysql-connector-j-9.6.0.jar:9.6.0]
+	at com.mysql.cj.jdbc.StatementImpl.execute(StatementImpl.java:687) ~[mysql-connector-j-9.6.0.jar:9.6.0]
+	at com.zaxxer.hikari.pool.ProxyStatement.execute(ProxyStatement.java:95) ~[HikariCP-7.0.2.jar:na]
+	at com.zaxxer.hikari.pool.HikariProxyStatement.execute(HikariProxyStatement.java) ~[HikariCP-7.0.2.jar:na]
+	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.accept(GenerationTargetToDatabase.java:76) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	... 38 common frames omitted
+
+Hibernate: 
+    alter table docter 
+       add column specilazation varchar(255)
+Hibernate: 
+    create table docter_availability (
+        id bigint not null auto_increment,
+        availability_status varchar(255),
+        available_date date,
+        docter_id bigint,
+        docter_name varchar(255),
+        end_time time(0),
+        hospital_name varchar(255),
+        last_updated_time datetime(6),
+        specilazation varchar(255),
+        start_time time(0),
+        updated_by varchar(255),
+        primary key (id)
+    ) engine=InnoDB
+Hibernate: 
+    create table notification_log (
+        id bigint not null auto_increment,
+        available_date date,
+        city varchar(255),
+        docter_id bigint,
+        hospital_name varchar(255),
+        message varchar(255),
+        notification_status varchar(255),
+        notification_type varchar(255),
+        patient_id bigint,
+        patient_name varchar(255),
+        recipient_address varchar(255),
+        sent_at datetime(6),
+        specilazation varchar(255),
+        primary key (id)
+    ) engine=InnoDB
+Hibernate: 
+    alter table patient 
+       add column notification_enabled bit not null
+Hibernate: 
+    alter table patient 
+       add column patient_name varchar(255)
+Hibernate: 
+    alter table patient 
+       add column preferred_notification_type varchar(255)
+Hibernate: 
+    create table patient_subscription (
+        id bigint not null auto_increment,
+        active bit not null,
+        city varchar(255),
+        docter_id bigint,
+        hospital_name varchar(255),
+        patient_id bigint,
+        required_date date,
+        specilazation varchar(255),
+        primary key (id)
+    ) engine=InnoDB
+2026-04-08T11:15:08.670+05:30  INFO 15964 --- [docteravailabiltystatus] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-04-08T11:15:08.732+05:30  INFO 15964 --- [docteravailabiltystatus] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-04-08T11:15:08.919+05:30  WARN 15964 --- [docteravailabiltystatus] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-04-08T11:15:09.157+05:30  INFO 15964 --- [docteravailabiltystatus] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2026-04-08T11:15:09.161+05:30  INFO 15964 --- [docteravailabiltystatus] [           main] c.d.DocteravailabiltystatusApplication   : Started DocteravailabiltystatusApplication in 3.485 seconds (process running for 3.725)
+2026-04-08T11:15:41.384+05:30  INFO 15964 --- [docteravailabiltystatus] [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-04-08T11:15:41.385+05:30  INFO 15964 --- [docteravailabiltystatus] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-04-08T11:15:41.386+05:30  INFO 15964 --- [docteravailabiltystatus] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+Hibernate: 
+    select
+        h1_0.id,
+        h1_0.address,
+        h1_0.city,
+        h1_0.hospital_name 
+    from
+        hospital h1_0
+Hibernate: 
+    insert 
+    into
+        hospital
+        (address, city, hospital_name) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        docter
+        (city, docter_name, hospital_name, specilazation) 
+    values
+        (?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        patient
+        (city, email, mobile_number, notification_enabled, patient_name, preferred_notification_type) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        patient_subscription
+        (active, city, docter_id, hospital_name, patient_id, required_date, specilazation) 
+    values
+        (?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        docter_availability
+        (availability_status, available_date, docter_id, docter_name, end_time, hospital_name, last_updated_time, specilazation, start_time, updated_by) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    select
+        ps1_0.id,
+        ps1_0.active,
+        ps1_0.city,
+        ps1_0.docter_id,
+        ps1_0.hospital_name,
+        ps1_0.patient_id,
+        ps1_0.required_date,
+        ps1_0.specilazation 
+    from
+        patient_subscription ps1_0 
+    where
+        ps1_0.active=true 
+        and ps1_0.required_date=?
+Hibernate: 
+    select
+        d1_0.id,
+        d1_0.city,
+        d1_0.docter_name,
+        d1_0.hospital_name,
+        d1_0.specilazation 
+    from
+        docter d1_0 
+    where
+        d1_0.id=?
+2026-04-08T11:16:15.816+05:30  WARN 15964 --- [docteravailabiltystatus] [nio-8080-exec-4] org.hibernate.orm.jdbc.error             : HHH000247: ErrorCode: 1054, SQLState: 42S22
+2026-04-08T11:16:15.817+05:30  WARN 15964 --- [docteravailabiltystatus] [nio-8080-exec-4] org.hibernate.orm.jdbc.error             : Unknown column 'd1_0.id' in 'field list'
+2026-04-08T11:16:15.837+05:30 ERROR 15964 --- [docteravailabiltystatus] [nio-8080-exec-4] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: org.springframework.dao.InvalidDataAccessResourceUsageException: JDBC exception executing SQL [Unknown column 'd1_0.id' in 'field list'] [select d1_0.id,d1_0.city,d1_0.docter_name,d1_0.hospital_name,d1_0.specilazation from docter d1_0 where d1_0.id=?]; SQL [select d1_0.id,d1_0.city,d1_0.docter_name,d1_0.hospital_name,d1_0.specilazation from docter d1_0 where d1_0.id=?]] with root cause
+
+java.sql.SQLSyntaxErrorException: Unknown column 'd1_0.id' in 'field list'
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:112) ~[mysql-connector-j-9.6.0.jar:9.6.0]
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:114) ~[mysql-connector-j-9.6.0.jar:9.6.0]
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:988) ~[mysql-connector-j-9.6.0.jar:9.6.0]
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeQuery(ClientPreparedStatement.java:1056) ~[mysql-connector-j-9.6.0.jar:9.6.0]
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.executeQuery(ProxyPreparedStatement.java:52) ~[HikariCP-7.0.2.jar:na]
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.executeQuery(HikariProxyPreparedStatement.java) ~[HikariCP-7.0.2.jar:na]
+	at org.hibernate.sql.results.jdbc.internal.DeferredResultSetAccess.executeQuery(DeferredResultSetAccess.java:271) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.sql.results.jdbc.internal.DeferredResultSetAccess.getResultSet(DeferredResultSetAccess.java:190) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.sql.results.jdbc.internal.JdbcValuesResultSetImpl.<init>(JdbcValuesResultSetImpl.java:71) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.sql.exec.internal.JdbcSelectExecutorStandardImpl.resolveJdbcValues(JdbcSelectExecutorStandardImpl.java:393) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.sql.exec.internal.JdbcSelectExecutorStandardImpl.resolveJdbcValuesSource(JdbcSelectExecutorStandardImpl.java:354) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.sql.exec.internal.JdbcSelectExecutorStandardImpl.doExecuteQuery(JdbcSelectExecutorStandardImpl.java:135) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.sql.exec.internal.JdbcSelectExecutorStandardImpl.executeQuery(JdbcSelectExecutorStandardImpl.java:100) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.sql.exec.spi.JdbcSelectExecutor.executeQuery(JdbcSelectExecutor.java:63) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.sql.exec.spi.JdbcSelectExecutor.list(JdbcSelectExecutor.java:137) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.query.sqm.internal.ConcreteSqmSelectQueryPlan.lambda$new$1(ConcreteSqmSelectQueryPlan.java:128) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.query.sqm.internal.ConcreteSqmSelectQueryPlan.withCacheableSqmInterpretation(ConcreteSqmSelectQueryPlan.java:427) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.query.sqm.internal.ConcreteSqmSelectQueryPlan.performList(ConcreteSqmSelectQueryPlan.java:355) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.query.sqm.internal.SqmQueryImpl.doList(SqmQueryImpl.java:374) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.query.spi.AbstractSelectionQuery.list(AbstractSelectionQuery.java:153) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.query.spi.AbstractSelectionQuery.getSingleResultOrNull(AbstractSelectionQuery.java:330) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.springframework.data.jpa.repository.query.JpaQueryExecution$SingleEntityExecution.doExecute(JpaQueryExecution.java:328) ~[spring-data-jpa-4.0.4.jar:4.0.4]
+	at org.springframework.data.jpa.repository.query.JpaQueryExecution.execute(JpaQueryExecution.java:99) ~[spring-data-jpa-4.0.4.jar:4.0.4]
+	at org.springframework.data.jpa.repository.query.AbstractJpaQuery.doExecute(AbstractJpaQuery.java:164) ~[spring-data-jpa-4.0.4.jar:4.0.4]
+	at org.springframework.data.jpa.repository.query.AbstractJpaQuery.execute(AbstractJpaQuery.java:154) ~[spring-data-jpa-4.0.4.jar:4.0.4]
+	at org.springframework.data.repository.core.support.RepositoryMethodInvoker.doInvoke(RepositoryMethodInvoker.java:169) ~[spring-data-commons-4.0.4.jar:4.0.4]
+	at org.springframework.data.repository.core.support.RepositoryMethodInvoker.invoke(RepositoryMethodInvoker.java:158) ~[spring-data-commons-4.0.4.jar:4.0.4]
+	at org.springframework.data.repository.core.support.QueryExecutorMethodInterceptor.doInvoke(QueryExecutorMethodInterceptor.java:167) ~[spring-data-commons-4.0.4.jar:4.0.4]
+	at org.springframework.data.repository.core.support.QueryExecutorMethodInterceptor.invoke(QueryExecutorMethodInterceptor.java:146) ~[spring-data-commons-4.0.4.jar:4.0.4]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179) ~[spring-aop-7.0.6.jar:7.0.6]
+	at org.springframework.data.projection.DefaultMethodInvokingMethodInterceptor.invoke(DefaultMethodInvokingMethodInterceptor.java:69) ~[spring-data-commons-4.0.4.jar:4.0.4]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179) ~[spring-aop-7.0.6.jar:7.0.6]
+	at org.springframework.transaction.interceptor.TransactionInterceptor$1.proceedWithInvocation(TransactionInterceptor.java:133) ~[spring-tx-7.0.6.jar:7.0.6]
+	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:371) ~[spring-tx-7.0.6.jar:7.0.6]
+	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:130) ~[spring-tx-7.0.6.jar:7.0.6]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179) ~[spring-aop-7.0.6.jar:7.0.6]
+	at org.springframework.dao.support.PersistenceExceptionTranslationInterceptor.invoke(PersistenceExceptionTranslationInterceptor.java:135) ~[spring-tx-7.0.6.jar:7.0.6]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179) ~[spring-aop-7.0.6.jar:7.0.6]
+	at org.springframework.data.jpa.repository.support.CrudMethodMetadataPostProcessor$CrudMethodMetadataPopulatingMethodInterceptor.invoke(CrudMethodMetadataPostProcessor.java:137) ~[spring-data-jpa-4.0.4.jar:4.0.4]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179) ~[spring-aop-7.0.6.jar:7.0.6]
+	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222) ~[spring-aop-7.0.6.jar:7.0.6]
+	at jdk.proxy2/jdk.proxy2.$Proxy128.findDocterById(Unknown Source) ~[na:na]
+	at com.docteravailbity.serviceimpl.NotificationServiceImpl.resolveDocterCity(NotificationServiceImpl.java:196) ~[classes/:na]
+	at com.docteravailbity.serviceimpl.NotificationServiceImpl.matchesSubscription(NotificationServiceImpl.java:172) ~[classes/:na]
+	at com.docteravailbity.serviceimpl.NotificationServiceImpl.sendAutomaticNotificationsForAvailability(NotificationServiceImpl.java:93) ~[classes/:na]
+	at com.docteravailbity.serviceimpl.DocterAvailabilityServiceImpl.addDocterAvailability(DocterAvailabilityServiceImpl.java:35) ~[classes/:na]
+	at com.docteravailbity.Controller.DocterAvailabilityController.addDocterAvailability(DocterAvailabilityController.java:34) ~[classes/:na]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[na:na]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[na:na]
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568) ~[na:na]
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:252) ~[spring-web-7.0.6.jar:7.0.6]
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:184) ~[spring-web-7.0.6.jar:7.0.6]
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117) ~[spring-webmvc-7.0.6.jar:7.0.6]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:934) ~[spring-webmvc-7.0.6.jar:7.0.6]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:853) ~[spring-webmvc-7.0.6.jar:7.0.6]
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:86) ~[spring-webmvc-7.0.6.jar:7.0.6]
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:963) ~[spring-webmvc-7.0.6.jar:7.0.6]
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:866) ~[spring-webmvc-7.0.6.jar:7.0.6]
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1000) ~[spring-webmvc-7.0.6.jar:7.0.6]
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:903) ~[spring-webmvc-7.0.6.jar:7.0.6]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:649) ~[tomcat-embed-core-11.0.20.jar:6.1]
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:874) ~[spring-webmvc-7.0.6.jar:7.0.6]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:710) ~[tomcat-embed-core-11.0.20.jar:6.1]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:128) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:53) ~[tomcat-embed-websocket-11.0.20.jar:11.0.20]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:107) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100) ~[spring-web-7.0.6.jar:7.0.6]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.6.jar:7.0.6]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:107) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93) ~[spring-web-7.0.6.jar:7.0.6]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.6.jar:7.0.6]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:107) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:199) ~[spring-web-7.0.6.jar:7.0.6]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.6.jar:7.0.6]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:107) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:165) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:77) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:492) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:113) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:83) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:72) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:341) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:397) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:903) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1779) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:946) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:480) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:57) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at java.base/java.lang.Thread.run(Thread.java:842) ~[na:na]
+
+Hibernate: 
+    select
+        d1_0.id,
+        d1_0.city,
+        d1_0.docter_name,
+        d1_0.hospital_name,
+        d1_0.specilazation 
+    from
+        docter d1_0 
+    where
+        d1_0.id=?
+2026-04-08T11:16:15.925+05:30  WARN 15964 --- [docteravailabiltystatus] [nio-8080-exec-9] org.hibernate.orm.jdbc.error             : HHH000247: ErrorCode: 1054, SQLState: 42S22
+2026-04-08T11:16:15.926+05:30  WARN 15964 --- [docteravailabiltystatus] [nio-8080-exec-9] org.hibernate.orm.jdbc.error             : Unknown column 'd1_0.id' in 'field list'
+2026-04-08T11:16:15.928+05:30 ERROR 15964 --- [docteravailabiltystatus] [nio-8080-exec-9] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: org.springframework.dao.InvalidDataAccessResourceUsageException: JDBC exception executing SQL [Unknown column 'd1_0.id' in 'field list'] [select d1_0.id,d1_0.city,d1_0.docter_name,d1_0.hospital_name,d1_0.specilazation from docter d1_0 where d1_0.id=?]; SQL [select d1_0.id,d1_0.city,d1_0.docter_name,d1_0.hospital_name,d1_0.specilazation from docter d1_0 where d1_0.id=?]] with root cause
+
+java.sql.SQLSyntaxErrorException: Unknown column 'd1_0.id' in 'field list'
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:112) ~[mysql-connector-j-9.6.0.jar:9.6.0]
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:114) ~[mysql-connector-j-9.6.0.jar:9.6.0]
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:988) ~[mysql-connector-j-9.6.0.jar:9.6.0]
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeQuery(ClientPreparedStatement.java:1056) ~[mysql-connector-j-9.6.0.jar:9.6.0]
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.executeQuery(ProxyPreparedStatement.java:52) ~[HikariCP-7.0.2.jar:na]
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.executeQuery(HikariProxyPreparedStatement.java) ~[HikariCP-7.0.2.jar:na]
+	at org.hibernate.sql.results.jdbc.internal.DeferredResultSetAccess.executeQuery(DeferredResultSetAccess.java:271) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.sql.results.jdbc.internal.DeferredResultSetAccess.getResultSet(DeferredResultSetAccess.java:190) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.sql.results.jdbc.internal.JdbcValuesResultSetImpl.<init>(JdbcValuesResultSetImpl.java:71) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.sql.exec.internal.JdbcSelectExecutorStandardImpl.resolveJdbcValues(JdbcSelectExecutorStandardImpl.java:393) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.sql.exec.internal.JdbcSelectExecutorStandardImpl.resolveJdbcValuesSource(JdbcSelectExecutorStandardImpl.java:354) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.sql.exec.internal.JdbcSelectExecutorStandardImpl.doExecuteQuery(JdbcSelectExecutorStandardImpl.java:135) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.sql.exec.internal.JdbcSelectExecutorStandardImpl.executeQuery(JdbcSelectExecutorStandardImpl.java:100) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.sql.exec.spi.JdbcSelectExecutor.executeQuery(JdbcSelectExecutor.java:63) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.sql.exec.spi.JdbcSelectExecutor.list(JdbcSelectExecutor.java:137) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.query.sqm.internal.ConcreteSqmSelectQueryPlan.lambda$new$1(ConcreteSqmSelectQueryPlan.java:128) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.query.sqm.internal.ConcreteSqmSelectQueryPlan.withCacheableSqmInterpretation(ConcreteSqmSelectQueryPlan.java:427) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.query.sqm.internal.ConcreteSqmSelectQueryPlan.performList(ConcreteSqmSelectQueryPlan.java:355) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.query.sqm.internal.SqmQueryImpl.doList(SqmQueryImpl.java:374) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.query.spi.AbstractSelectionQuery.list(AbstractSelectionQuery.java:153) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.query.spi.AbstractSelectionQuery.getSingleResultOrNull(AbstractSelectionQuery.java:330) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.springframework.data.jpa.repository.query.JpaQueryExecution$SingleEntityExecution.doExecute(JpaQueryExecution.java:328) ~[spring-data-jpa-4.0.4.jar:4.0.4]
+	at org.springframework.data.jpa.repository.query.JpaQueryExecution.execute(JpaQueryExecution.java:99) ~[spring-data-jpa-4.0.4.jar:4.0.4]
+	at org.springframework.data.jpa.repository.query.AbstractJpaQuery.doExecute(AbstractJpaQuery.java:164) ~[spring-data-jpa-4.0.4.jar:4.0.4]
+	at org.springframework.data.jpa.repository.query.AbstractJpaQuery.execute(AbstractJpaQuery.java:154) ~[spring-data-jpa-4.0.4.jar:4.0.4]
+	at org.springframework.data.repository.core.support.RepositoryMethodInvoker.doInvoke(RepositoryMethodInvoker.java:169) ~[spring-data-commons-4.0.4.jar:4.0.4]
+	at org.springframework.data.repository.core.support.RepositoryMethodInvoker.invoke(RepositoryMethodInvoker.java:158) ~[spring-data-commons-4.0.4.jar:4.0.4]
+	at org.springframework.data.repository.core.support.QueryExecutorMethodInterceptor.doInvoke(QueryExecutorMethodInterceptor.java:167) ~[spring-data-commons-4.0.4.jar:4.0.4]
+	at org.springframework.data.repository.core.support.QueryExecutorMethodInterceptor.invoke(QueryExecutorMethodInterceptor.java:146) ~[spring-data-commons-4.0.4.jar:4.0.4]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179) ~[spring-aop-7.0.6.jar:7.0.6]
+	at org.springframework.data.projection.DefaultMethodInvokingMethodInterceptor.invoke(DefaultMethodInvokingMethodInterceptor.java:69) ~[spring-data-commons-4.0.4.jar:4.0.4]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179) ~[spring-aop-7.0.6.jar:7.0.6]
+	at org.springframework.transaction.interceptor.TransactionInterceptor$1.proceedWithInvocation(TransactionInterceptor.java:133) ~[spring-tx-7.0.6.jar:7.0.6]
+	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:371) ~[spring-tx-7.0.6.jar:7.0.6]
+	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:130) ~[spring-tx-7.0.6.jar:7.0.6]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179) ~[spring-aop-7.0.6.jar:7.0.6]
+	at org.springframework.dao.support.PersistenceExceptionTranslationInterceptor.invoke(PersistenceExceptionTranslationInterceptor.java:135) ~[spring-tx-7.0.6.jar:7.0.6]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179) ~[spring-aop-7.0.6.jar:7.0.6]
+	at org.springframework.data.jpa.repository.support.CrudMethodMetadataPostProcessor$CrudMethodMetadataPopulatingMethodInterceptor.invoke(CrudMethodMetadataPostProcessor.java:137) ~[spring-data-jpa-4.0.4.jar:4.0.4]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179) ~[spring-aop-7.0.6.jar:7.0.6]
+	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222) ~[spring-aop-7.0.6.jar:7.0.6]
+	at jdk.proxy2/jdk.proxy2.$Proxy128.findDocterById(Unknown Source) ~[na:na]
+	at com.docteravailbity.serviceimpl.PatientSearchServiceImpl.searchDocterAvailability(PatientSearchServiceImpl.java:39) ~[classes/:na]
+	at com.docteravailbity.Controller.PatientSearchController.searchDocterAvailability(PatientSearchController.java:30) ~[classes/:na]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[na:na]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[na:na]
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568) ~[na:na]
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:252) ~[spring-web-7.0.6.jar:7.0.6]
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:184) ~[spring-web-7.0.6.jar:7.0.6]
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117) ~[spring-webmvc-7.0.6.jar:7.0.6]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:934) ~[spring-webmvc-7.0.6.jar:7.0.6]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:853) ~[spring-webmvc-7.0.6.jar:7.0.6]
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:86) ~[spring-webmvc-7.0.6.jar:7.0.6]
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:963) ~[spring-webmvc-7.0.6.jar:7.0.6]
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:866) ~[spring-webmvc-7.0.6.jar:7.0.6]
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1000) ~[spring-webmvc-7.0.6.jar:7.0.6]
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:892) ~[spring-webmvc-7.0.6.jar:7.0.6]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:622) ~[tomcat-embed-core-11.0.20.jar:6.1]
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:874) ~[spring-webmvc-7.0.6.jar:7.0.6]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:710) ~[tomcat-embed-core-11.0.20.jar:6.1]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:128) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:53) ~[tomcat-embed-websocket-11.0.20.jar:11.0.20]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:107) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100) ~[spring-web-7.0.6.jar:7.0.6]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.6.jar:7.0.6]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:107) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93) ~[spring-web-7.0.6.jar:7.0.6]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.6.jar:7.0.6]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:107) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:199) ~[spring-web-7.0.6.jar:7.0.6]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.6.jar:7.0.6]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:107) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:165) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:77) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:492) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:113) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:83) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:72) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:341) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:397) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:903) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1779) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:946) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:480) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:57) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at java.base/java.lang.Thread.run(Thread.java:842) ~[na:na]
+
+Hibernate: 
+    select
+        p1_0.id,
+        p1_0.city,
+        p1_0.email,
+        p1_0.mobile_number,
+        p1_0.notification_enabled,
+        p1_0.patient_name,
+        p1_0.preferred_notification_type 
+    from
+        patient p1_0 
+    where
+        p1_0.id=?
+Hibernate: 
+    select
+        d1_0.id,
+        d1_0.city,
+        d1_0.docter_name,
+        d1_0.hospital_name,
+        d1_0.specilazation 
+    from
+        docter d1_0 
+    where
+        d1_0.id=?
+2026-04-08T11:16:15.982+05:30  WARN 15964 --- [docteravailabiltystatus] [nio-8080-exec-6] org.hibernate.orm.jdbc.error             : HHH000247: ErrorCode: 1054, SQLState: 42S22
+2026-04-08T11:16:15.982+05:30  WARN 15964 --- [docteravailabiltystatus] [nio-8080-exec-6] org.hibernate.orm.jdbc.error             : Unknown column 'd1_0.id' in 'field list'
+2026-04-08T11:16:15.984+05:30 ERROR 15964 --- [docteravailabiltystatus] [nio-8080-exec-6] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: org.springframework.dao.InvalidDataAccessResourceUsageException: JDBC exception executing SQL [Unknown column 'd1_0.id' in 'field list'] [select d1_0.id,d1_0.city,d1_0.docter_name,d1_0.hospital_name,d1_0.specilazation from docter d1_0 where d1_0.id=?]; SQL [select d1_0.id,d1_0.city,d1_0.docter_name,d1_0.hospital_name,d1_0.specilazation from docter d1_0 where d1_0.id=?]] with root cause
+
+java.sql.SQLSyntaxErrorException: Unknown column 'd1_0.id' in 'field list'
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:112) ~[mysql-connector-j-9.6.0.jar:9.6.0]
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:114) ~[mysql-connector-j-9.6.0.jar:9.6.0]
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:988) ~[mysql-connector-j-9.6.0.jar:9.6.0]
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeQuery(ClientPreparedStatement.java:1056) ~[mysql-connector-j-9.6.0.jar:9.6.0]
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.executeQuery(ProxyPreparedStatement.java:52) ~[HikariCP-7.0.2.jar:na]
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.executeQuery(HikariProxyPreparedStatement.java) ~[HikariCP-7.0.2.jar:na]
+	at org.hibernate.sql.results.jdbc.internal.DeferredResultSetAccess.executeQuery(DeferredResultSetAccess.java:271) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.sql.results.jdbc.internal.DeferredResultSetAccess.getResultSet(DeferredResultSetAccess.java:190) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.sql.results.jdbc.internal.JdbcValuesResultSetImpl.<init>(JdbcValuesResultSetImpl.java:71) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.sql.exec.internal.JdbcSelectExecutorStandardImpl.resolveJdbcValues(JdbcSelectExecutorStandardImpl.java:393) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.sql.exec.internal.JdbcSelectExecutorStandardImpl.resolveJdbcValuesSource(JdbcSelectExecutorStandardImpl.java:354) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.sql.exec.internal.JdbcSelectExecutorStandardImpl.doExecuteQuery(JdbcSelectExecutorStandardImpl.java:135) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.sql.exec.internal.JdbcSelectExecutorStandardImpl.executeQuery(JdbcSelectExecutorStandardImpl.java:100) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.sql.exec.spi.JdbcSelectExecutor.executeQuery(JdbcSelectExecutor.java:63) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.sql.exec.spi.JdbcSelectExecutor.list(JdbcSelectExecutor.java:137) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.query.sqm.internal.ConcreteSqmSelectQueryPlan.lambda$new$1(ConcreteSqmSelectQueryPlan.java:128) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.query.sqm.internal.ConcreteSqmSelectQueryPlan.withCacheableSqmInterpretation(ConcreteSqmSelectQueryPlan.java:427) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.query.sqm.internal.ConcreteSqmSelectQueryPlan.performList(ConcreteSqmSelectQueryPlan.java:355) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.query.sqm.internal.SqmQueryImpl.doList(SqmQueryImpl.java:374) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.query.spi.AbstractSelectionQuery.list(AbstractSelectionQuery.java:153) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.query.spi.AbstractSelectionQuery.getSingleResultOrNull(AbstractSelectionQuery.java:330) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.springframework.data.jpa.repository.query.JpaQueryExecution$SingleEntityExecution.doExecute(JpaQueryExecution.java:328) ~[spring-data-jpa-4.0.4.jar:4.0.4]
+	at org.springframework.data.jpa.repository.query.JpaQueryExecution.execute(JpaQueryExecution.java:99) ~[spring-data-jpa-4.0.4.jar:4.0.4]
+	at org.springframework.data.jpa.repository.query.AbstractJpaQuery.doExecute(AbstractJpaQuery.java:164) ~[spring-data-jpa-4.0.4.jar:4.0.4]
+	at org.springframework.data.jpa.repository.query.AbstractJpaQuery.execute(AbstractJpaQuery.java:154) ~[spring-data-jpa-4.0.4.jar:4.0.4]
+	at org.springframework.data.repository.core.support.RepositoryMethodInvoker.doInvoke(RepositoryMethodInvoker.java:169) ~[spring-data-commons-4.0.4.jar:4.0.4]
+	at org.springframework.data.repository.core.support.RepositoryMethodInvoker.invoke(RepositoryMethodInvoker.java:158) ~[spring-data-commons-4.0.4.jar:4.0.4]
+	at org.springframework.data.repository.core.support.QueryExecutorMethodInterceptor.doInvoke(QueryExecutorMethodInterceptor.java:167) ~[spring-data-commons-4.0.4.jar:4.0.4]
+	at org.springframework.data.repository.core.support.QueryExecutorMethodInterceptor.invoke(QueryExecutorMethodInterceptor.java:146) ~[spring-data-commons-4.0.4.jar:4.0.4]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179) ~[spring-aop-7.0.6.jar:7.0.6]
+	at org.springframework.data.projection.DefaultMethodInvokingMethodInterceptor.invoke(DefaultMethodInvokingMethodInterceptor.java:69) ~[spring-data-commons-4.0.4.jar:4.0.4]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179) ~[spring-aop-7.0.6.jar:7.0.6]
+	at org.springframework.transaction.interceptor.TransactionInterceptor$1.proceedWithInvocation(TransactionInterceptor.java:133) ~[spring-tx-7.0.6.jar:7.0.6]
+	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:371) ~[spring-tx-7.0.6.jar:7.0.6]
+	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:130) ~[spring-tx-7.0.6.jar:7.0.6]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179) ~[spring-aop-7.0.6.jar:7.0.6]
+	at org.springframework.dao.support.PersistenceExceptionTranslationInterceptor.invoke(PersistenceExceptionTranslationInterceptor.java:135) ~[spring-tx-7.0.6.jar:7.0.6]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179) ~[spring-aop-7.0.6.jar:7.0.6]
+	at org.springframework.data.jpa.repository.support.CrudMethodMetadataPostProcessor$CrudMethodMetadataPopulatingMethodInterceptor.invoke(CrudMethodMetadataPostProcessor.java:137) ~[spring-data-jpa-4.0.4.jar:4.0.4]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179) ~[spring-aop-7.0.6.jar:7.0.6]
+	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222) ~[spring-aop-7.0.6.jar:7.0.6]
+	at jdk.proxy2/jdk.proxy2.$Proxy128.findDocterById(Unknown Source) ~[na:na]
+	at com.docteravailbity.serviceimpl.PatientSearchServiceImpl.searchDocterAvailability(PatientSearchServiceImpl.java:39) ~[classes/:na]
+	at com.docteravailbity.serviceimpl.NotificationServiceImpl.sendAvailabilityNotification(NotificationServiceImpl.java:57) ~[classes/:na]
+	at com.docteravailbity.Controller.NotificationController.sendAvailabilityNotification(NotificationController.java:29) ~[classes/:na]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[na:na]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[na:na]
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568) ~[na:na]
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:252) ~[spring-web-7.0.6.jar:7.0.6]
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:184) ~[spring-web-7.0.6.jar:7.0.6]
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117) ~[spring-webmvc-7.0.6.jar:7.0.6]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:934) ~[spring-webmvc-7.0.6.jar:7.0.6]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:853) ~[spring-webmvc-7.0.6.jar:7.0.6]
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:86) ~[spring-webmvc-7.0.6.jar:7.0.6]
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:963) ~[spring-webmvc-7.0.6.jar:7.0.6]
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:866) ~[spring-webmvc-7.0.6.jar:7.0.6]
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1000) ~[spring-webmvc-7.0.6.jar:7.0.6]
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:903) ~[spring-webmvc-7.0.6.jar:7.0.6]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:649) ~[tomcat-embed-core-11.0.20.jar:6.1]
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:874) ~[spring-webmvc-7.0.6.jar:7.0.6]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:710) ~[tomcat-embed-core-11.0.20.jar:6.1]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:128) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:53) ~[tomcat-embed-websocket-11.0.20.jar:11.0.20]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:107) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100) ~[spring-web-7.0.6.jar:7.0.6]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.6.jar:7.0.6]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:107) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93) ~[spring-web-7.0.6.jar:7.0.6]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.6.jar:7.0.6]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:107) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:199) ~[spring-web-7.0.6.jar:7.0.6]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.6.jar:7.0.6]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:107) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:165) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:77) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:492) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:113) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:83) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:72) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:341) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:397) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:903) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1779) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:946) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:480) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:57) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at java.base/java.lang.Thread.run(Thread.java:842) ~[na:na]
+
+Hibernate: 
+    select
+        nl1_0.id,
+        nl1_0.available_date,
+        nl1_0.city,
+        nl1_0.docter_id,
+        nl1_0.hospital_name,
+        nl1_0.message,
+        nl1_0.notification_status,
+        nl1_0.notification_type,
+        nl1_0.patient_id,
+        nl1_0.patient_name,
+        nl1_0.recipient_address,
+        nl1_0.sent_at,
+        nl1_0.specilazation 
+    from
+        notification_log nl1_0 
+    where
+        nl1_0.patient_id=?
+2026-04-08T11:16:16.063+05:30  WARN 15964 --- [docteravailabiltystatus] [nio-8080-exec-1] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'PUT' is not supported]
+Hibernate: 
+    select
+        ps1_0.id,
+        ps1_0.active,
+        ps1_0.city,
+        ps1_0.docter_id,
+        ps1_0.hospital_name,
+        ps1_0.patient_id,
+        ps1_0.required_date,
+        ps1_0.specilazation 
+    from
+        patient_subscription ps1_0 
+    where
+        ps1_0.patient_id=?
+Hibernate: 
+    insert 
+    into
+        docter_availability
+        (availability_status, available_date, docter_id, docter_name, end_time, hospital_name, last_updated_time, specilazation, start_time, updated_by) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    select
+        ps1_0.id,
+        ps1_0.active,
+        ps1_0.city,
+        ps1_0.docter_id,
+        ps1_0.hospital_name,
+        ps1_0.patient_id,
+        ps1_0.required_date,
+        ps1_0.specilazation 
+    from
+        patient_subscription ps1_0 
+    where
+        ps1_0.active=true 
+        and ps1_0.required_date=?
+Hibernate: 
+    select
+        d1_0.id,
+        d1_0.city,
+        d1_0.docter_name,
+        d1_0.hospital_name,
+        d1_0.specilazation 
+    from
+        docter d1_0 
+    where
+        d1_0.id=?
+2026-04-08T11:16:26.760+05:30  WARN 15964 --- [docteravailabiltystatus] [nio-8080-exec-3] org.hibernate.orm.jdbc.error             : HHH000247: ErrorCode: 1054, SQLState: 42S22
+2026-04-08T11:16:26.761+05:30  WARN 15964 --- [docteravailabiltystatus] [nio-8080-exec-3] org.hibernate.orm.jdbc.error             : Unknown column 'd1_0.id' in 'field list'
+2026-04-08T11:16:26.763+05:30 ERROR 15964 --- [docteravailabiltystatus] [nio-8080-exec-3] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: org.springframework.dao.InvalidDataAccessResourceUsageException: JDBC exception executing SQL [Unknown column 'd1_0.id' in 'field list'] [select d1_0.id,d1_0.city,d1_0.docter_name,d1_0.hospital_name,d1_0.specilazation from docter d1_0 where d1_0.id=?]; SQL [select d1_0.id,d1_0.city,d1_0.docter_name,d1_0.hospital_name,d1_0.specilazation from docter d1_0 where d1_0.id=?]] with root cause
+
+java.sql.SQLSyntaxErrorException: Unknown column 'd1_0.id' in 'field list'
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:112) ~[mysql-connector-j-9.6.0.jar:9.6.0]
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:114) ~[mysql-connector-j-9.6.0.jar:9.6.0]
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:988) ~[mysql-connector-j-9.6.0.jar:9.6.0]
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeQuery(ClientPreparedStatement.java:1056) ~[mysql-connector-j-9.6.0.jar:9.6.0]
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.executeQuery(ProxyPreparedStatement.java:52) ~[HikariCP-7.0.2.jar:na]
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.executeQuery(HikariProxyPreparedStatement.java) ~[HikariCP-7.0.2.jar:na]
+	at org.hibernate.sql.results.jdbc.internal.DeferredResultSetAccess.executeQuery(DeferredResultSetAccess.java:271) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.sql.results.jdbc.internal.DeferredResultSetAccess.getResultSet(DeferredResultSetAccess.java:190) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.sql.results.jdbc.internal.JdbcValuesResultSetImpl.<init>(JdbcValuesResultSetImpl.java:71) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.sql.exec.internal.JdbcSelectExecutorStandardImpl.resolveJdbcValues(JdbcSelectExecutorStandardImpl.java:393) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.sql.exec.internal.JdbcSelectExecutorStandardImpl.resolveJdbcValuesSource(JdbcSelectExecutorStandardImpl.java:354) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.sql.exec.internal.JdbcSelectExecutorStandardImpl.doExecuteQuery(JdbcSelectExecutorStandardImpl.java:135) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.sql.exec.internal.JdbcSelectExecutorStandardImpl.executeQuery(JdbcSelectExecutorStandardImpl.java:100) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.sql.exec.spi.JdbcSelectExecutor.executeQuery(JdbcSelectExecutor.java:63) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.sql.exec.spi.JdbcSelectExecutor.list(JdbcSelectExecutor.java:137) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.query.sqm.internal.ConcreteSqmSelectQueryPlan.lambda$new$1(ConcreteSqmSelectQueryPlan.java:128) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.query.sqm.internal.ConcreteSqmSelectQueryPlan.withCacheableSqmInterpretation(ConcreteSqmSelectQueryPlan.java:427) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.query.sqm.internal.ConcreteSqmSelectQueryPlan.performList(ConcreteSqmSelectQueryPlan.java:355) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.query.sqm.internal.SqmQueryImpl.doList(SqmQueryImpl.java:374) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.query.spi.AbstractSelectionQuery.list(AbstractSelectionQuery.java:153) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.query.spi.AbstractSelectionQuery.getSingleResultOrNull(AbstractSelectionQuery.java:330) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.springframework.data.jpa.repository.query.JpaQueryExecution$SingleEntityExecution.doExecute(JpaQueryExecution.java:328) ~[spring-data-jpa-4.0.4.jar:4.0.4]
+	at org.springframework.data.jpa.repository.query.JpaQueryExecution.execute(JpaQueryExecution.java:99) ~[spring-data-jpa-4.0.4.jar:4.0.4]
+	at org.springframework.data.jpa.repository.query.AbstractJpaQuery.doExecute(AbstractJpaQuery.java:164) ~[spring-data-jpa-4.0.4.jar:4.0.4]
+	at org.springframework.data.jpa.repository.query.AbstractJpaQuery.execute(AbstractJpaQuery.java:154) ~[spring-data-jpa-4.0.4.jar:4.0.4]
+	at org.springframework.data.repository.core.support.RepositoryMethodInvoker.doInvoke(RepositoryMethodInvoker.java:169) ~[spring-data-commons-4.0.4.jar:4.0.4]
+	at org.springframework.data.repository.core.support.RepositoryMethodInvoker.invoke(RepositoryMethodInvoker.java:158) ~[spring-data-commons-4.0.4.jar:4.0.4]
+	at org.springframework.data.repository.core.support.QueryExecutorMethodInterceptor.doInvoke(QueryExecutorMethodInterceptor.java:167) ~[spring-data-commons-4.0.4.jar:4.0.4]
+	at org.springframework.data.repository.core.support.QueryExecutorMethodInterceptor.invoke(QueryExecutorMethodInterceptor.java:146) ~[spring-data-commons-4.0.4.jar:4.0.4]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179) ~[spring-aop-7.0.6.jar:7.0.6]
+	at org.springframework.data.projection.DefaultMethodInvokingMethodInterceptor.invoke(DefaultMethodInvokingMethodInterceptor.java:69) ~[spring-data-commons-4.0.4.jar:4.0.4]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179) ~[spring-aop-7.0.6.jar:7.0.6]
+	at org.springframework.transaction.interceptor.TransactionInterceptor$1.proceedWithInvocation(TransactionInterceptor.java:133) ~[spring-tx-7.0.6.jar:7.0.6]
+	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:371) ~[spring-tx-7.0.6.jar:7.0.6]
+	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:130) ~[spring-tx-7.0.6.jar:7.0.6]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179) ~[spring-aop-7.0.6.jar:7.0.6]
+	at org.springframework.dao.support.PersistenceExceptionTranslationInterceptor.invoke(PersistenceExceptionTranslationInterceptor.java:135) ~[spring-tx-7.0.6.jar:7.0.6]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179) ~[spring-aop-7.0.6.jar:7.0.6]
+	at org.springframework.data.jpa.repository.support.CrudMethodMetadataPostProcessor$CrudMethodMetadataPopulatingMethodInterceptor.invoke(CrudMethodMetadataPostProcessor.java:137) ~[spring-data-jpa-4.0.4.jar:4.0.4]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179) ~[spring-aop-7.0.6.jar:7.0.6]
+	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222) ~[spring-aop-7.0.6.jar:7.0.6]
+	at jdk.proxy2/jdk.proxy2.$Proxy128.findDocterById(Unknown Source) ~[na:na]
+	at com.docteravailbity.serviceimpl.NotificationServiceImpl.resolveDocterCity(NotificationServiceImpl.java:196) ~[classes/:na]
+	at com.docteravailbity.serviceimpl.NotificationServiceImpl.matchesSubscription(NotificationServiceImpl.java:172) ~[classes/:na]
+	at com.docteravailbity.serviceimpl.NotificationServiceImpl.sendAutomaticNotificationsForAvailability(NotificationServiceImpl.java:93) ~[classes/:na]
+	at com.docteravailbity.serviceimpl.DocterAvailabilityServiceImpl.addDocterAvailability(DocterAvailabilityServiceImpl.java:35) ~[classes/:na]
+	at com.docteravailbity.Controller.DocterAvailabilityController.addDocterAvailability(DocterAvailabilityController.java:34) ~[classes/:na]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[na:na]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[na:na]
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568) ~[na:na]
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:252) ~[spring-web-7.0.6.jar:7.0.6]
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:184) ~[spring-web-7.0.6.jar:7.0.6]
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117) ~[spring-webmvc-7.0.6.jar:7.0.6]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:934) ~[spring-webmvc-7.0.6.jar:7.0.6]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:853) ~[spring-webmvc-7.0.6.jar:7.0.6]
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:86) ~[spring-webmvc-7.0.6.jar:7.0.6]
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:963) ~[spring-webmvc-7.0.6.jar:7.0.6]
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:866) ~[spring-webmvc-7.0.6.jar:7.0.6]
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1000) ~[spring-webmvc-7.0.6.jar:7.0.6]
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:903) ~[spring-webmvc-7.0.6.jar:7.0.6]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:649) ~[tomcat-embed-core-11.0.20.jar:6.1]
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:874) ~[spring-webmvc-7.0.6.jar:7.0.6]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:710) ~[tomcat-embed-core-11.0.20.jar:6.1]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:128) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:53) ~[tomcat-embed-websocket-11.0.20.jar:11.0.20]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:107) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100) ~[spring-web-7.0.6.jar:7.0.6]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.6.jar:7.0.6]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:107) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93) ~[spring-web-7.0.6.jar:7.0.6]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.6.jar:7.0.6]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:107) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:199) ~[spring-web-7.0.6.jar:7.0.6]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.6.jar:7.0.6]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:107) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:165) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:77) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:492) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:113) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:83) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:72) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:341) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:397) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:903) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1779) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:946) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:480) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:57) ~[tomcat-embed-core-11.0.20.jar:11.0.20]
+	at java.base/java.lang.Thread.run(Thread.java:842) ~[na:na]
+
+Hibernate: 
+    select
+        h1_0.id,
+        h1_0.address,
+        h1_0.city,
+        h1_0.hospital_name 
+    from
+        hospital h1_0
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  04:05 min
+[INFO] Finished at: 2026-04-08T11:19:08+05:30
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.springframework.boot:spring-boot-maven-plugin:4.0.5:run (default-cli) on project docteravailabiltystatus: Process terminated with exit code: -1 -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException

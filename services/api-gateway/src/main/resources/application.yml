@@ -1,0 +1,111 @@
+spring:
+  application:
+    name: api-gateway
+  config:
+    import: optional:configserver:${CONFIG_SERVICE_URL:http://config-service:8888}
+server:
+  port: ${SERVER_PORT:8080}
+  forward-headers-strategy: ${SERVER_FORWARD_HEADERS_STRATEGY:framework}
+  ssl:
+    enabled: ${SERVER_SSL_ENABLED:false}
+    key-store: ${SERVER_SSL_KEY_STORE:}
+    key-store-password: ${SERVER_SSL_KEY_STORE_PASSWORD:}
+    key-store-type: ${SERVER_SSL_KEY_STORE_TYPE:PKCS12}
+    key-alias: ${SERVER_SSL_KEY_ALIAS:dhub-gateway}
+management:
+  endpoint:
+    health:
+      show-details: always
+      probes:
+        enabled: true
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  metrics:
+    tags:
+      application: ${spring.application.name}
+  prometheus:
+    metrics:
+      export:
+        enabled: true
+logging:
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} service=${spring.application.name} level=%-5level requestId=%X{requestId} path=%X{requestPath} method=%X{requestMethod} logger=%logger{36} - %msg%n"
+app:
+  gateway:
+    proxy:
+      connect-timeout: ${APP_GATEWAY_PROXY_CONNECT_TIMEOUT:3s}
+      request-timeout: ${APP_GATEWAY_PROXY_REQUEST_TIMEOUT:8s}
+    security:
+      enabled: ${APP_GATEWAY_SECURITY_ENABLED:true}
+      allow-default-dev-secret: ${APP_GATEWAY_ALLOW_DEFAULT_DEV_SECRET:true}
+    rate-limit:
+      enabled: ${APP_GATEWAY_RATE_LIMIT_ENABLED:true}
+      login:
+        per-minute: ${APP_GATEWAY_RATE_LIMIT_LOGIN_PER_MINUTE:30}
+      register:
+        per-minute: ${APP_GATEWAY_RATE_LIMIT_REGISTER_PER_MINUTE:10}
+      refresh:
+        per-minute: ${APP_GATEWAY_RATE_LIMIT_REFRESH_PER_MINUTE:60}
+    tls:
+      require-https: ${APP_GATEWAY_REQUIRE_HTTPS:false}
+      hsts-enabled: ${APP_GATEWAY_HSTS_ENABLED:true}
+      hsts-max-age-seconds: ${APP_GATEWAY_HSTS_MAX_AGE_SECONDS:31536000}
+  jwt:
+    secret: ${APP_JWT_SECRET:change-this-dev-secret-at-least-32-characters-long}
+services:
+  config:
+    url: ${CONFIG_SERVICE_URL:http://config-service:8888}
+  auth:
+    url: ${AUTH_SERVICE_URL:lb://auth-service}
+  doctor:
+    url: ${DOCTOR_SERVICE_URL:lb://doctor-service}
+  patient:
+    url: ${PATIENT_SERVICE_URL:lb://patient-service}
+  availability:
+    url: ${AVAILABILITY_SERVICE_URL:lb://availability-service}
+  notification:
+    url: ${NOTIFICATION_SERVICE_URL:lb://notification-service}
+  admin:
+    url: ${ADMIN_SERVICE_URL:lb://admin-service}
+  eureka:
+    url: ${EUREKA_SERVICE_URL:http://eureka-service:8761}
+  prometheus:
+    url: ${PROMETHEUS_URL:http://prometheus:9090}
+  grafana:
+    url: ${GRAFANA_URL:http://grafana:3000}
+  loki:
+    url: ${LOKI_URL:http://loki:3100}
+  promtail:
+    url: ${PROMTAIL_URL:http://promtail:9080}
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_CLIENT_SERVICEURL_DEFAULTZONE:http://eureka-service:8761/eureka/}
+    healthcheck:
+      enabled: true
+  instance:
+    prefer-ip-address: true
+    instance-id: ${spring.application.name}:${server.port}
+resilience4j:
+  retry:
+    instances:
+      gatewayRead:
+        maxAttempts: 3
+        waitDuration: 250ms
+        enableExponentialBackoff: true
+        exponentialBackoffMultiplier: 2
+        retryExceptionPredicate: com.doctoravailability.common.resilience.TransientFailureRetryPredicate
+  circuitbreaker:
+    instances:
+      gatewayProxy:
+        slidingWindowSize: 20
+        minimumNumberOfCalls: 5
+        failureRateThreshold: 50
+        waitDurationInOpenState: 20s
+        permittedNumberOfCallsInHalfOpenState: 3
+  timelimiter:
+    instances:
+      gatewayProxy:
+        timeoutDuration: ${APP_GATEWAY_PROXY_REQUEST_TIMEOUT:8s}

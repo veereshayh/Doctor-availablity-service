@@ -1,0 +1,880 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------< com.docteravailabilty:docteravailabiltystatus >------------
+[INFO] Building docteravailabiltystatus 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] >>> spring-boot:4.0.5:run (default-cli) > test-compile @ docteravailabiltystatus >>>
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ docteravailabiltystatus ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ docteravailabiltystatus ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ docteravailabiltystatus ---
+[INFO] skip non existing resourceDirectory E:\users\doctor-availability-service\docteravailabiltystatus\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ docteravailabiltystatus ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] <<< spring-boot:4.0.5:run (default-cli) < test-compile @ docteravailabiltystatus <<<
+[INFO] 
+[INFO] 
+[INFO] --- spring-boot:4.0.5:run (default-cli) @ docteravailabiltystatus ---
+[INFO] Attaching agents: []
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.5)
+
+2026-04-08T11:19:24.145+05:30  INFO 28788 --- [docteravailabiltystatus] [           main] c.d.DocteravailabiltystatusApplication   : Starting DocteravailabiltystatusApplication using Java 17.0.11 with PID 28788 (E:\users\doctor-availability-service\docteravailabiltystatus\target\classes started by yalageri veeresha in E:\users\doctor-availability-service\docteravailabiltystatus)
+2026-04-08T11:19:24.149+05:30  INFO 28788 --- [docteravailabiltystatus] [           main] c.d.DocteravailabiltystatusApplication   : No active profile set, falling back to 1 default profile: "default"
+2026-04-08T11:19:24.620+05:30  INFO 28788 --- [docteravailabiltystatus] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-04-08T11:19:24.691+05:30  INFO 28788 --- [docteravailabiltystatus] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 63 ms. Found 6 JPA repository interfaces.
+2026-04-08T11:19:25.022+05:30  INFO 28788 --- [docteravailabiltystatus] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-04-08T11:19:25.029+05:30  INFO 28788 --- [docteravailabiltystatus] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-04-08T11:19:25.029+05:30  INFO 28788 --- [docteravailabiltystatus] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.20]
+2026-04-08T11:19:25.069+05:30  INFO 28788 --- [docteravailabiltystatus] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 881 ms
+2026-04-08T11:19:25.185+05:30  INFO 28788 --- [docteravailabiltystatus] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-04-08T11:19:25.215+05:30  INFO 28788 --- [docteravailabiltystatus] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.2.7.Final
+2026-04-08T11:19:25.476+05:30  INFO 28788 --- [docteravailabiltystatus] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-04-08T11:19:25.501+05:30  INFO 28788 --- [docteravailabiltystatus] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-04-08T11:19:25.701+05:30  INFO 28788 --- [docteravailabiltystatus] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@1eb6037d
+2026-04-08T11:19:25.702+05:30  INFO 28788 --- [docteravailabiltystatus] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-04-08T11:19:25.745+05:30  WARN 28788 --- [docteravailabiltystatus] [           main] org.hibernate.orm.deprecation            : HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-04-08T11:19:25.756+05:30  INFO 28788 --- [docteravailabiltystatus] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/doctoravailabilityservice]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.45
+	Default catalog/schema: doctoravailabilityservice/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-04-08T11:19:26.342+05:30  INFO 28788 --- [docteravailabiltystatus] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-04-08T11:19:26.402+05:30  INFO 28788 --- [docteravailabiltystatus] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-04-08T11:19:26.455+05:30  INFO 28788 --- [docteravailabiltystatus] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-04-08T11:19:26.656+05:30  WARN 28788 --- [docteravailabiltystatus] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-04-08T11:19:26.878+05:30  INFO 28788 --- [docteravailabiltystatus] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2026-04-08T11:19:26.883+05:30  INFO 28788 --- [docteravailabiltystatus] [           main] c.d.DocteravailabiltystatusApplication   : Started DocteravailabiltystatusApplication in 3.045 seconds (process running for 3.297)
+2026-04-08T11:19:57.293+05:30  INFO 28788 --- [docteravailabiltystatus] [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-04-08T11:19:57.293+05:30  INFO 28788 --- [docteravailabiltystatus] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-04-08T11:19:57.294+05:30  INFO 28788 --- [docteravailabiltystatus] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+Hibernate: 
+    select
+        h1_0.id,
+        h1_0.address,
+        h1_0.city,
+        h1_0.hospital_name 
+    from
+        hospital h1_0
+Hibernate: 
+    insert 
+    into
+        hospital
+        (address, city, hospital_name) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        docter
+        (city, docter_name, hospital_name, specilazation) 
+    values
+        (?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        patient
+        (city, email, mobile_number, notification_enabled, patient_name, preferred_notification_type) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        patient_subscription
+        (active, city, docter_id, hospital_name, patient_id, required_date, specilazation) 
+    values
+        (?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        docter_availability
+        (availability_status, available_date, docter_id, docter_name, end_time, hospital_name, last_updated_time, specilazation, start_time, updated_by) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    select
+        ps1_0.id,
+        ps1_0.active,
+        ps1_0.city,
+        ps1_0.docter_id,
+        ps1_0.hospital_name,
+        ps1_0.patient_id,
+        ps1_0.required_date,
+        ps1_0.specilazation 
+    from
+        patient_subscription ps1_0 
+    where
+        ps1_0.active=true 
+        and ps1_0.required_date=?
+Hibernate: 
+    select
+        d1_0.docter_id,
+        d1_0.city,
+        d1_0.docter_name,
+        d1_0.hospital_name,
+        d1_0.specilazation 
+    from
+        docter d1_0 
+    where
+        d1_0.docter_id=?
+Hibernate: 
+    select
+        d1_0.docter_id,
+        d1_0.city,
+        d1_0.docter_name,
+        d1_0.hospital_name,
+        d1_0.specilazation 
+    from
+        docter d1_0 
+    where
+        d1_0.docter_id=?
+Hibernate: 
+    select
+        p1_0.id,
+        p1_0.city,
+        p1_0.email,
+        p1_0.mobile_number,
+        p1_0.notification_enabled,
+        p1_0.patient_name,
+        p1_0.preferred_notification_type 
+    from
+        patient p1_0 
+    where
+        p1_0.id=?
+Hibernate: 
+    select
+        d1_0.docter_id,
+        d1_0.city,
+        d1_0.docter_name,
+        d1_0.hospital_name,
+        d1_0.specilazation 
+    from
+        docter d1_0 
+    where
+        d1_0.docter_id=?
+Hibernate: 
+    select
+        da1_0.id,
+        da1_0.availability_status,
+        da1_0.available_date,
+        da1_0.docter_id,
+        da1_0.docter_name,
+        da1_0.end_time,
+        da1_0.hospital_name,
+        da1_0.last_updated_time,
+        da1_0.specilazation,
+        da1_0.start_time,
+        da1_0.updated_by 
+    from
+        docter_availability da1_0 
+    where
+        da1_0.docter_id=? 
+        and da1_0.available_date=? 
+        and upper(da1_0.availability_status)=upper(?)
+Hibernate: 
+    insert 
+    into
+        notification_log
+        (available_date, city, docter_id, hospital_name, message, notification_status, notification_type, patient_id, patient_name, recipient_address, sent_at, specilazation) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    select
+        d1_0.docter_id,
+        d1_0.city,
+        d1_0.docter_name,
+        d1_0.hospital_name,
+        d1_0.specilazation 
+    from
+        docter d1_0 
+    where
+        d1_0.docter_id=?
+Hibernate: 
+    select
+        da1_0.id,
+        da1_0.availability_status,
+        da1_0.available_date,
+        da1_0.docter_id,
+        da1_0.docter_name,
+        da1_0.end_time,
+        da1_0.hospital_name,
+        da1_0.last_updated_time,
+        da1_0.specilazation,
+        da1_0.start_time,
+        da1_0.updated_by 
+    from
+        docter_availability da1_0 
+    where
+        da1_0.docter_id=? 
+        and da1_0.available_date=? 
+        and upper(da1_0.availability_status)=upper(?)
+Hibernate: 
+    select
+        p1_0.id,
+        p1_0.city,
+        p1_0.email,
+        p1_0.mobile_number,
+        p1_0.notification_enabled,
+        p1_0.patient_name,
+        p1_0.preferred_notification_type 
+    from
+        patient p1_0 
+    where
+        p1_0.id=?
+Hibernate: 
+    select
+        d1_0.docter_id,
+        d1_0.city,
+        d1_0.docter_name,
+        d1_0.hospital_name,
+        d1_0.specilazation 
+    from
+        docter d1_0 
+    where
+        d1_0.docter_id=?
+Hibernate: 
+    select
+        da1_0.id,
+        da1_0.availability_status,
+        da1_0.available_date,
+        da1_0.docter_id,
+        da1_0.docter_name,
+        da1_0.end_time,
+        da1_0.hospital_name,
+        da1_0.last_updated_time,
+        da1_0.specilazation,
+        da1_0.start_time,
+        da1_0.updated_by 
+    from
+        docter_availability da1_0 
+    where
+        da1_0.docter_id=? 
+        and da1_0.available_date=? 
+        and upper(da1_0.availability_status)=upper(?)
+Hibernate: 
+    insert 
+    into
+        notification_log
+        (available_date, city, docter_id, hospital_name, message, notification_status, notification_type, patient_id, patient_name, recipient_address, sent_at, specilazation) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    select
+        nl1_0.id,
+        nl1_0.available_date,
+        nl1_0.city,
+        nl1_0.docter_id,
+        nl1_0.hospital_name,
+        nl1_0.message,
+        nl1_0.notification_status,
+        nl1_0.notification_type,
+        nl1_0.patient_id,
+        nl1_0.patient_name,
+        nl1_0.recipient_address,
+        nl1_0.sent_at,
+        nl1_0.specilazation 
+    from
+        notification_log nl1_0 
+    where
+        nl1_0.patient_id=?
+Hibernate: 
+    select
+        da1_0.id,
+        da1_0.availability_status,
+        da1_0.available_date,
+        da1_0.docter_id,
+        da1_0.docter_name,
+        da1_0.end_time,
+        da1_0.hospital_name,
+        da1_0.last_updated_time,
+        da1_0.specilazation,
+        da1_0.start_time,
+        da1_0.updated_by 
+    from
+        docter_availability da1_0 
+    where
+        da1_0.id=?
+Hibernate: 
+    update
+        docter_availability 
+    set
+        availability_status=?,
+        available_date=?,
+        docter_id=?,
+        docter_name=?,
+        end_time=?,
+        hospital_name=?,
+        last_updated_time=?,
+        specilazation=?,
+        start_time=?,
+        updated_by=? 
+    where
+        id=?
+Hibernate: 
+    select
+        ps1_0.id,
+        ps1_0.active,
+        ps1_0.city,
+        ps1_0.docter_id,
+        ps1_0.hospital_name,
+        ps1_0.patient_id,
+        ps1_0.required_date,
+        ps1_0.specilazation 
+    from
+        patient_subscription ps1_0 
+    where
+        ps1_0.active=true 
+        and ps1_0.required_date=?
+Hibernate: 
+    select
+        d1_0.docter_id,
+        d1_0.city,
+        d1_0.docter_name,
+        d1_0.hospital_name,
+        d1_0.specilazation 
+    from
+        docter d1_0 
+    where
+        d1_0.docter_id=?
+Hibernate: 
+    select
+        d1_0.docter_id,
+        d1_0.city,
+        d1_0.docter_name,
+        d1_0.hospital_name,
+        d1_0.specilazation 
+    from
+        docter d1_0 
+    where
+        d1_0.docter_id=?
+Hibernate: 
+    select
+        p1_0.id,
+        p1_0.city,
+        p1_0.email,
+        p1_0.mobile_number,
+        p1_0.notification_enabled,
+        p1_0.patient_name,
+        p1_0.preferred_notification_type 
+    from
+        patient p1_0 
+    where
+        p1_0.id=?
+Hibernate: 
+    select
+        d1_0.docter_id,
+        d1_0.city,
+        d1_0.docter_name,
+        d1_0.hospital_name,
+        d1_0.specilazation 
+    from
+        docter d1_0 
+    where
+        d1_0.docter_id=?
+Hibernate: 
+    select
+        da1_0.id,
+        da1_0.availability_status,
+        da1_0.available_date,
+        da1_0.docter_id,
+        da1_0.docter_name,
+        da1_0.end_time,
+        da1_0.hospital_name,
+        da1_0.last_updated_time,
+        da1_0.specilazation,
+        da1_0.start_time,
+        da1_0.updated_by 
+    from
+        docter_availability da1_0 
+    where
+        da1_0.docter_id=? 
+        and da1_0.available_date=? 
+        and upper(da1_0.availability_status)=upper(?)
+Hibernate: 
+    select
+        d1_0.docter_id,
+        d1_0.city,
+        d1_0.docter_name,
+        d1_0.hospital_name,
+        d1_0.specilazation 
+    from
+        docter d1_0 
+    where
+        d1_0.hospital_name=? 
+        and d1_0.specilazation=?
+Hibernate: 
+    select
+        d1_0.docter_id,
+        d1_0.city,
+        d1_0.docter_name,
+        d1_0.hospital_name,
+        d1_0.specilazation 
+    from
+        docter d1_0 
+    where
+        d1_0.city=? 
+        and d1_0.specilazation=?
+Hibernate: 
+    select
+        da1_0.id,
+        da1_0.availability_status,
+        da1_0.available_date,
+        da1_0.docter_id,
+        da1_0.docter_name,
+        da1_0.end_time,
+        da1_0.hospital_name,
+        da1_0.last_updated_time,
+        da1_0.specilazation,
+        da1_0.start_time,
+        da1_0.updated_by 
+    from
+        docter_availability da1_0 
+    where
+        da1_0.docter_id=? 
+        and da1_0.available_date=? 
+        and upper(da1_0.availability_status)=upper(?)
+Hibernate: 
+    insert 
+    into
+        notification_log
+        (available_date, city, docter_id, hospital_name, message, notification_status, notification_type, patient_id, patient_name, recipient_address, sent_at, specilazation) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    select
+        ps1_0.id,
+        ps1_0.active,
+        ps1_0.city,
+        ps1_0.docter_id,
+        ps1_0.hospital_name,
+        ps1_0.patient_id,
+        ps1_0.required_date,
+        ps1_0.specilazation 
+    from
+        patient_subscription ps1_0 
+    where
+        ps1_0.patient_id=?
+Hibernate: 
+    select
+        h1_0.id,
+        h1_0.address,
+        h1_0.city,
+        h1_0.hospital_name 
+    from
+        hospital h1_0
+Hibernate: 
+    select
+        d1_0.docter_id,
+        d1_0.city,
+        d1_0.docter_name,
+        d1_0.hospital_name,
+        d1_0.specilazation 
+    from
+        docter d1_0
+Hibernate: 
+    insert 
+    into
+        docter
+        (city, docter_name, hospital_name, specilazation) 
+    values
+        (?, ?, ?, ?)
+Hibernate: 
+    select
+        d1_0.docter_id,
+        d1_0.city,
+        d1_0.docter_name,
+        d1_0.hospital_name,
+        d1_0.specilazation 
+    from
+        docter d1_0
+Hibernate: 
+    select
+        da1_0.id,
+        da1_0.availability_status,
+        da1_0.available_date,
+        da1_0.docter_id,
+        da1_0.docter_name,
+        da1_0.end_time,
+        da1_0.hospital_name,
+        da1_0.last_updated_time,
+        da1_0.specilazation,
+        da1_0.start_time,
+        da1_0.updated_by 
+    from
+        docter_availability da1_0
+Hibernate: 
+    select
+        da1_0.id,
+        da1_0.availability_status,
+        da1_0.available_date,
+        da1_0.docter_id,
+        da1_0.docter_name,
+        da1_0.end_time,
+        da1_0.hospital_name,
+        da1_0.last_updated_time,
+        da1_0.specilazation,
+        da1_0.start_time,
+        da1_0.updated_by 
+    from
+        docter_availability da1_0
+Hibernate: 
+    select
+        da1_0.id,
+        da1_0.availability_status,
+        da1_0.available_date,
+        da1_0.docter_id,
+        da1_0.docter_name,
+        da1_0.end_time,
+        da1_0.hospital_name,
+        da1_0.last_updated_time,
+        da1_0.specilazation,
+        da1_0.start_time,
+        da1_0.updated_by 
+    from
+        docter_availability da1_0 
+    where
+        da1_0.id=?
+Hibernate: 
+    select
+        d1_0.docter_id,
+        d1_0.city,
+        d1_0.docter_name,
+        d1_0.hospital_name,
+        d1_0.specilazation 
+    from
+        docter d1_0 
+    where
+        d1_0.docter_id=?
+Hibernate: 
+    select
+        da1_0.id,
+        da1_0.availability_status,
+        da1_0.available_date,
+        da1_0.docter_id,
+        da1_0.docter_name,
+        da1_0.end_time,
+        da1_0.hospital_name,
+        da1_0.last_updated_time,
+        da1_0.specilazation,
+        da1_0.start_time,
+        da1_0.updated_by 
+    from
+        docter_availability da1_0 
+    where
+        da1_0.docter_id=? 
+        and da1_0.available_date=? 
+        and upper(da1_0.availability_status)=upper(?)
+Hibernate: 
+    select
+        d1_0.docter_id,
+        d1_0.city,
+        d1_0.docter_name,
+        d1_0.hospital_name,
+        d1_0.specilazation 
+    from
+        docter d1_0 
+    where
+        d1_0.hospital_name=? 
+        and d1_0.specilazation=?
+Hibernate: 
+    select
+        d1_0.docter_id,
+        d1_0.city,
+        d1_0.docter_name,
+        d1_0.hospital_name,
+        d1_0.specilazation 
+    from
+        docter d1_0 
+    where
+        d1_0.city=? 
+        and d1_0.specilazation=?
+Hibernate: 
+    select
+        da1_0.id,
+        da1_0.availability_status,
+        da1_0.available_date,
+        da1_0.docter_id,
+        da1_0.docter_name,
+        da1_0.end_time,
+        da1_0.hospital_name,
+        da1_0.last_updated_time,
+        da1_0.specilazation,
+        da1_0.start_time,
+        da1_0.updated_by 
+    from
+        docter_availability da1_0 
+    where
+        da1_0.docter_id=? 
+        and da1_0.available_date=? 
+        and upper(da1_0.availability_status)=upper(?)
+Hibernate: 
+    select
+        da1_0.id,
+        da1_0.availability_status,
+        da1_0.available_date,
+        da1_0.docter_id,
+        da1_0.docter_name,
+        da1_0.end_time,
+        da1_0.hospital_name,
+        da1_0.last_updated_time,
+        da1_0.specilazation,
+        da1_0.start_time,
+        da1_0.updated_by 
+    from
+        docter_availability da1_0 
+    where
+        da1_0.docter_id=? 
+        and da1_0.available_date=? 
+        and upper(da1_0.availability_status)=upper(?)
+Hibernate: 
+    select
+        d1_0.docter_id,
+        d1_0.city,
+        d1_0.docter_name,
+        d1_0.hospital_name,
+        d1_0.specilazation 
+    from
+        docter d1_0 
+    where
+        d1_0.docter_id=?
+Hibernate: 
+    select
+        da1_0.id,
+        da1_0.availability_status,
+        da1_0.available_date,
+        da1_0.docter_id,
+        da1_0.docter_name,
+        da1_0.end_time,
+        da1_0.hospital_name,
+        da1_0.last_updated_time,
+        da1_0.specilazation,
+        da1_0.start_time,
+        da1_0.updated_by 
+    from
+        docter_availability da1_0 
+    where
+        da1_0.docter_id=? 
+        and da1_0.available_date=? 
+        and upper(da1_0.availability_status)=upper(?)
+Hibernate: 
+    select
+        d1_0.docter_id,
+        d1_0.city,
+        d1_0.docter_name,
+        d1_0.hospital_name,
+        d1_0.specilazation 
+    from
+        docter d1_0 
+    where
+        d1_0.hospital_name=? 
+        and d1_0.specilazation=?
+Hibernate: 
+    select
+        d1_0.docter_id,
+        d1_0.city,
+        d1_0.docter_name,
+        d1_0.hospital_name,
+        d1_0.specilazation 
+    from
+        docter d1_0 
+    where
+        d1_0.city=? 
+        and d1_0.specilazation=?
+Hibernate: 
+    select
+        da1_0.id,
+        da1_0.availability_status,
+        da1_0.available_date,
+        da1_0.docter_id,
+        da1_0.docter_name,
+        da1_0.end_time,
+        da1_0.hospital_name,
+        da1_0.last_updated_time,
+        da1_0.specilazation,
+        da1_0.start_time,
+        da1_0.updated_by 
+    from
+        docter_availability da1_0 
+    where
+        da1_0.docter_id=? 
+        and da1_0.available_date=? 
+        and upper(da1_0.availability_status)=upper(?)
+Hibernate: 
+    select
+        da1_0.id,
+        da1_0.availability_status,
+        da1_0.available_date,
+        da1_0.docter_id,
+        da1_0.docter_name,
+        da1_0.end_time,
+        da1_0.hospital_name,
+        da1_0.last_updated_time,
+        da1_0.specilazation,
+        da1_0.start_time,
+        da1_0.updated_by 
+    from
+        docter_availability da1_0 
+    where
+        da1_0.docter_id=? 
+        and da1_0.available_date=? 
+        and upper(da1_0.availability_status)=upper(?)
+Hibernate: 
+    select
+        d1_0.docter_id,
+        d1_0.city,
+        d1_0.docter_name,
+        d1_0.hospital_name,
+        d1_0.specilazation 
+    from
+        docter d1_0 
+    where
+        d1_0.docter_id=?
+Hibernate: 
+    select
+        da1_0.id,
+        da1_0.availability_status,
+        da1_0.available_date,
+        da1_0.docter_id,
+        da1_0.docter_name,
+        da1_0.end_time,
+        da1_0.hospital_name,
+        da1_0.last_updated_time,
+        da1_0.specilazation,
+        da1_0.start_time,
+        da1_0.updated_by 
+    from
+        docter_availability da1_0 
+    where
+        da1_0.docter_id=? 
+        and da1_0.available_date=? 
+        and upper(da1_0.availability_status)=upper(?)
+Hibernate: 
+    select
+        d1_0.docter_id,
+        d1_0.city,
+        d1_0.docter_name,
+        d1_0.hospital_name,
+        d1_0.specilazation 
+    from
+        docter d1_0 
+    where
+        d1_0.hospital_name=? 
+        and d1_0.specilazation=?
+Hibernate: 
+    select
+        d1_0.docter_id,
+        d1_0.city,
+        d1_0.docter_name,
+        d1_0.hospital_name,
+        d1_0.specilazation 
+    from
+        docter d1_0 
+    where
+        d1_0.city=? 
+        and d1_0.specilazation=?
+Hibernate: 
+    select
+        da1_0.id,
+        da1_0.availability_status,
+        da1_0.available_date,
+        da1_0.docter_id,
+        da1_0.docter_name,
+        da1_0.end_time,
+        da1_0.hospital_name,
+        da1_0.last_updated_time,
+        da1_0.specilazation,
+        da1_0.start_time,
+        da1_0.updated_by 
+    from
+        docter_availability da1_0 
+    where
+        da1_0.docter_id=? 
+        and da1_0.available_date=? 
+        and upper(da1_0.availability_status)=upper(?)
+Hibernate: 
+    select
+        da1_0.id,
+        da1_0.availability_status,
+        da1_0.available_date,
+        da1_0.docter_id,
+        da1_0.docter_name,
+        da1_0.end_time,
+        da1_0.hospital_name,
+        da1_0.last_updated_time,
+        da1_0.specilazation,
+        da1_0.start_time,
+        da1_0.updated_by 
+    from
+        docter_availability da1_0 
+    where
+        da1_0.docter_id=? 
+        and da1_0.available_date=? 
+        and upper(da1_0.availability_status)=upper(?)
+Hibernate: 
+    select
+        d1_0.docter_id,
+        d1_0.city,
+        d1_0.docter_name,
+        d1_0.hospital_name,
+        d1_0.specilazation 
+    from
+        docter d1_0 
+    where
+        d1_0.docter_id=?
+Hibernate: 
+    select
+        da1_0.id,
+        da1_0.availability_status,
+        da1_0.available_date,
+        da1_0.docter_id,
+        da1_0.docter_name,
+        da1_0.end_time,
+        da1_0.hospital_name,
+        da1_0.last_updated_time,
+        da1_0.specilazation,
+        da1_0.start_time,
+        da1_0.updated_by 
+    from
+        docter_availability da1_0 
+    where
+        da1_0.docter_id=? 
+        and da1_0.available_date=? 
+        and upper(da1_0.availability_status)=upper(?)
+2026-04-08T11:53:50.644+05:30  WARN 28788 --- [docteravailabiltystatus] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=2m54s375ms132µs700ns).
+2026-04-08T12:21:48.906+05:30  WARN 28788 --- [docteravailabiltystatus] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=2m27s822ms715µs700ns).
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  01:20 h
+[INFO] Finished at: 2026-04-08T12:40:19+05:30
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.springframework.boot:spring-boot-maven-plugin:4.0.5:run (default-cli) on project docteravailabiltystatus: Process terminated with exit code: -1 -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException

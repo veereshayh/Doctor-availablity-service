@@ -1,0 +1,91 @@
+spring:
+  application:
+    name: notification-service
+  cloud:
+    openfeign:
+      circuitbreaker:
+        enabled: true
+  config:
+    import: optional:configserver:${CONFIG_SERVICE_URL:http://config-service:8888}
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:mysql://notification-db:3306/dhub_notification?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&useSSL=false&serverTimezone=UTC}
+    username: ${SPRING_DATASOURCE_USERNAME:dhub_notification_app}
+    password: ${SPRING_DATASOURCE_PASSWORD:change-notification-db-password}
+  flyway:
+    enabled: true
+    user: ${SPRING_FLYWAY_USER:dhub_notification_migrator}
+    password: ${SPRING_FLYWAY_PASSWORD:change-notification-migration-db-password}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+notification:
+  delivery:
+    app:
+      enabled: ${NOTIFICATION_APP_ENABLED:true}
+    email:
+      enabled: ${NOTIFICATION_EMAIL_ENABLED:false}
+      from: ${NOTIFICATION_EMAIL_FROM:Doctor Availability Hub <no-reply@dhub.local>}
+      provider: ${NOTIFICATION_EMAIL_PROVIDER:log}
+      webhook-url: ${NOTIFICATION_EMAIL_WEBHOOK_URL:}
+    sms:
+      enabled: ${NOTIFICATION_SMS_ENABLED:false}
+      provider: ${NOTIFICATION_SMS_PROVIDER:log}
+      webhook-url: ${NOTIFICATION_SMS_WEBHOOK_URL:}
+    push:
+      enabled: ${NOTIFICATION_PUSH_ENABLED:false}
+      provider: ${NOTIFICATION_PUSH_PROVIDER:log}
+      webhook-url: ${NOTIFICATION_PUSH_WEBHOOK_URL:}
+    async:
+      pool-size: ${NOTIFICATION_ASYNC_POOL_SIZE:6}
+services:
+  patient:
+    url: ${PATIENT_SERVICE_URL:}
+server:
+  port: 8085
+resilience4j:
+  retry:
+    instances:
+      patientContactRead:
+        maxAttempts: 3
+        waitDuration: 250ms
+        enableExponentialBackoff: true
+        exponentialBackoffMultiplier: 2
+        retryExceptionPredicate: com.doctoravailability.common.resilience.TransientFailureRetryPredicate
+  circuitbreaker:
+    configs:
+      default:
+        slidingWindowType: COUNT_BASED
+        slidingWindowSize: 10
+        minimumNumberOfCalls: 5
+        failureRateThreshold: 50
+        waitDurationInOpenState: 20s
+management:
+  endpoint:
+    health:
+      show-details: always
+      probes:
+        enabled: true
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  metrics:
+    tags:
+      application: ${spring.application.name}
+  prometheus:
+    metrics:
+      export:
+        enabled: true
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_CLIENT_SERVICEURL_DEFAULTZONE:http://eureka-service:8761/eureka/}
+    healthcheck:
+      enabled: true
+  instance:
+    prefer-ip-address: true
+    instance-id: ${spring.application.name}:${server.port}
+logging:
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} service=${spring.application.name} level=%-5level requestId=%X{requestId} path=%X{requestPath} method=%X{requestMethod} logger=%logger{36} - %msg%n"

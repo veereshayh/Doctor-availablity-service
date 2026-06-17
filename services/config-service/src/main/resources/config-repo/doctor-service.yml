@@ -1,0 +1,23 @@
+server:
+  port: 8082
+spring:
+  main:
+    lazy-initialization: ${SPRING_MAIN_LAZY_INITIALIZATION:true}
+  cache:
+    type: ${SPRING_CACHE_TYPE:simple}
+    cache-names: doctorById,doctorsByName,doctorsByHospital,hospitalById,hospitalsByName,specializationsByPrefix,citiesByPrefix
+    redis:
+      time-to-live: ${DOCTOR_LOOKUP_CACHE_TTL:10m}
+      cache-null-values: false
+      use-key-prefix: true
+  data:
+    redis:
+      repositories:
+        enabled: false
+      host: ${SPRING_DATA_REDIS_HOST:localhost}
+      port: ${SPRING_DATA_REDIS_PORT:6379}
+      password: ${SPRING_DATA_REDIS_PASSWORD:}
+      timeout: ${SPRING_DATA_REDIS_TIMEOUT:2s}
+app:
+  storage:
+    doctorPhotosDir: ${APP_STORAGE_DOCTOR_PHOTOS_DIR}
